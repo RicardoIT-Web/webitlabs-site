@@ -89,7 +89,7 @@ const en = {
     ],
     cta: 'Ask for a Quadra demo',
   },
-  stepsHead: { kicker: 'How we work', title: 'From idea to reality, in four clear steps.' },
+  stepsHead: { kicker: 'How we work', title: 'Bringing your idea to life in four clear steps.' },
   steps: [
     { title: 'Discover', text: 'We learn your goals, your users and where time is being lost today.' },
     { title: 'Design', text: 'You get a clear plan and visual prototype before a single line of code.' },
@@ -211,7 +211,7 @@ const pt = {
     ],
     cta: 'Pedir uma demonstração do Quadra',
   },
-  stepsHead: { kicker: 'Como trabalhamos', title: 'Da ideia à realidade, em quatro passos claros.' },
+  stepsHead: { kicker: 'Como trabalhamos', title: 'Damos vida à sua ideia em quatro passos claros.' },
   steps: [
     { title: 'Descobrir', text: 'Conhecemos os seus objetivos, os seus utilizadores e onde se perde tempo hoje.' },
     { title: 'Desenhar', text: 'Recebe um plano claro e um protótipo visual antes de uma única linha de código.' },
