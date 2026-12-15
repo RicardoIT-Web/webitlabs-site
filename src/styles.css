@@ -80,8 +80,8 @@ p { margin: 0; }
 .menu-icon.x i:last-child { top: 15px; transform: rotate(-45deg); }
 .overlay { position: fixed; inset: 0; z-index: 55; background: linear-gradient(160deg, #eef6fc 0%, #dcedf8 55%, #fff2c2 100%); display: flex; flex-direction: column; justify-content: center; padding: 100px var(--pad) 40px; }
 .overlay nav { display: flex; flex-direction: column; gap: 4px; }
-.overlay nav a { display: flex; align-items: baseline; gap: 16px; text-decoration: none; font-family: var(--display); font-weight: 700; font-size: clamp(2.2rem, 10vw, 3.6rem); letter-spacing: -0.04em; padding: 6px 0; }
-.ov-num { font-family: var(--font); font-size: .85rem; font-weight: 600; color: var(--accent-text); }
+.overlay nav a { display: flex; align-items: baseline; gap: 16px; text-decoration: none; font-family: var(--display); font-weight: 700; font-size: clamp(1.5rem, 6.5vw, 2.2rem); line-height: 1.15; letter-spacing: -0.03em; padding: 10px 0; }
+.ov-num { min-width: 2ch; font-variant-numeric: tabular-nums; font-family: var(--font); font-size: .85rem; font-weight: 600; color: var(--accent-text); }
 .ov-mail { margin-top: 40px; font-weight: 600; color: var(--muted); text-decoration: none; }
 
 /* Buttons */
@@ -318,9 +318,17 @@ h1 { font-size: clamp(2.6rem, 7.4vw, 6rem); font-weight: 800; letter-spacing: -0
 @media (max-width: 920px) {
   .nav > .lang { margin-left: auto; }
 }
-@media (max-width: 400px) {
-  .nav > .lang { display: none; }
-  .menu-btn { margin-left: auto; }
+@media (max-width: 420px) {
+  /* Keep EN/PT visible on phones: compact toggle, icon-only menu button */
+  .nav { gap: 10px; padding-left: 14px; }
+  .nav > .lang { padding: 3px; }
+  .nav > .lang a { min-width: 38px; min-height: 38px; padding: 0 8px; }
+  .menu-btn { padding: 0; width: 46px; justify-content: center; }
+  .menu-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media (max-width: 340px) {
+  .logo { font-size: 1.05rem; gap: 8px; }
+  .logo .mark { width: 30px; height: 30px; }
 }
 
 /* Click-to-play video */

@@ -293,7 +293,6 @@ function Nav() {
             >
               {EMAIL}
             </motion.a>
-            <div className="ov-lang"><LangToggle id="menu" /></div>
           </motion.div>
         )}
       </AnimatePresence>
