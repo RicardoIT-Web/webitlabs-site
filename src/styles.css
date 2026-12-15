@@ -143,7 +143,10 @@ h1 { font-size: clamp(2.6rem, 7.4vw, 6rem); font-weight: 800; letter-spacing: -0
 .c2 { bottom: 16%; right: -44px; }
 
 /* Ticker */
-.ticker { margin-top: clamp(88px, 12vw, 160px); overflow: hidden; padding: 22px 0; background: var(--text); }
+.ticker { position: relative; margin-top: clamp(88px, 12vw, 160px); overflow: hidden; padding: 22px 0; background: var(--text); }
+.ticker::before, .ticker::after { content: ""; position: absolute; top: 0; bottom: 0; width: clamp(60px, 12vw, 180px); z-index: 1; pointer-events: none; }
+.ticker::before { left: 0; background: linear-gradient(90deg, var(--text), transparent); }
+.ticker::after { right: 0; background: linear-gradient(270deg, var(--text), transparent); }
 .track { display: flex; width: max-content; }
 .track span { font-family: var(--display); font-size: clamp(1.1rem, 2.2vw, 1.5rem); font-weight: 600; color: #fff; padding: 0 22px; white-space: nowrap; }
 .track em { font-style: normal; margin-left: 44px; color: #a5f3fc; }
