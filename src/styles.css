@@ -143,7 +143,7 @@ h1 { font-size: clamp(2.6rem, 7.4vw, 6rem); font-weight: 800; letter-spacing: -0
 .c2 { bottom: 16%; right: -44px; }
 
 /* Ticker */
-.ticker { margin-top: clamp(72px, 10vw, 120px); overflow: hidden; padding: 22px 0; background: var(--text); transform: rotate(-1.5deg) scale(1.03); }
+.ticker { margin-top: clamp(88px, 12vw, 160px); overflow: hidden; padding: 22px 0; background: var(--text); }
 .track { display: flex; width: max-content; }
 .track span { font-family: var(--display); font-size: clamp(1.1rem, 2.2vw, 1.5rem); font-weight: 600; color: #fff; padding: 0 22px; white-space: nowrap; }
 .track em { font-style: normal; margin-left: 44px; color: #a5f3fc; }
@@ -227,7 +227,7 @@ h1 { font-size: clamp(2.6rem, 7.4vw, 6rem); font-weight: 800; letter-spacing: -0
 .tick { width: 72px; height: 72px; fill: none; stroke: #10b981; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Footer */
-.footer { max-width: calc(var(--max) + 2 * var(--pad)); margin: clamp(80px, 10vw, 140px) auto 0; padding: 32px var(--pad) 40px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; color: var(--muted); font-size: .92rem; }
+.footer { max-width: calc(var(--max) + 2 * var(--pad)); margin: 0 auto; padding: 32px var(--pad) 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; color: var(--muted); font-size: .92rem; }
 .footer .logo { color: var(--text); font-size: 1.1rem; }
 .footer a { text-decoration: none; }
 .to-top { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #fff; border: 1px solid var(--border); box-shadow: var(--shadow); color: var(--text); font-weight: 700; }

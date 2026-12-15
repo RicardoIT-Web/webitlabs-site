@@ -731,13 +731,13 @@ export default function App() {
       <Nav />
       <main>
         <Hero />
-        <Ticker />
         <Services />
         <Products />
         <Process />
         <Why />
         <Contact />
       </main>
+      <Ticker />
       <Footer />
     </>
   )
