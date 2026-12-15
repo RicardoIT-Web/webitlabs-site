@@ -4,7 +4,7 @@
   --surface-solid: #ffffff;
   --border: #e2e2de;
   --text: #121316;
-  --muted: #5f6068;
+  --muted: #55565d;
   --violet: #fdc300;
   --accent-text: #b86a00;
   --gold-soft: #fff2c2;
@@ -216,7 +216,7 @@ h1 { font-size: clamp(2.6rem, 7.4vw, 6rem); font-weight: 800; letter-spacing: -0
 .why-card:nth-child(2), .why-card:nth-child(4) { transform: translateY(24px); }
 .why-dot { display: block; width: 36px; height: 6px; border-radius: 6px; margin-bottom: 18px; }
 .d0 { background: #fdc300; } .d1 { background: #f39200; } .d2 { background: #78ac1c; } .d3 { background: #0091cf; }
-.why-card h4 { font-size: 1.12rem; margin-bottom: 8px; }
+.why-card h3 { font-size: 1.12rem; margin-bottom: 8px; }
 .why-card p { color: var(--muted); font-size: .94rem; }
 
 /* Contact */
@@ -302,8 +302,8 @@ h1 { font-size: clamp(2.6rem, 7.4vw, 6rem); font-weight: 800; letter-spacing: -0
 .nav { gap: 12px; }
 .nav-cta { margin-left: auto; }
 .lang { display: inline-flex; padding: 4px; border-radius: 999px; background: rgba(255,255,255,.7); border: 1px solid var(--border); flex: none; }
-.lang button { position: relative; min-width: 40px; min-height: 36px; padding: 0 10px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font: 700 .8rem var(--font); letter-spacing: .02em; cursor: pointer; }
-.lang button.on { color: var(--text); }
+.lang a { position: relative; display: inline-grid; place-items: center; min-width: 40px; min-height: 36px; padding: 0 10px; border-radius: 999px; color: var(--muted); font: 700 .8rem var(--font); letter-spacing: .02em; text-decoration: none; }
+.lang a.on { color: var(--text); }
 .lang-bg { position: absolute; inset: 0; border-radius: 999px; background: var(--violet); box-shadow: 0 2px 8px rgba(243,146,0,.35); }
 .lang-label { position: relative; }
 .ov-lang { margin-top: 28px; }

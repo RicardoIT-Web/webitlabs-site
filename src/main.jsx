@@ -1,13 +1,18 @@
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import { MotionConfig } from 'motion/react'
-import App from './App.jsx'
+import App, { langFromPath } from './App.jsx'
 import './styles.css'
 
-createRoot(document.getElementById('root')).render(
+const root = document.getElementById('root')
+const app = (
   <StrictMode>
     <MotionConfig reducedMotion="user">
-      <App />
+      <App lang={langFromPath(window.location.pathname)} />
     </MotionConfig>
   </StrictMode>
 )
+
+// The build pre-renders the page to HTML for search engines; hydrate it when present.
+if (root.hasChildNodes()) hydrateRoot(root, app)
+else createRoot(root).render(app)

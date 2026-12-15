@@ -1,8 +1,8 @@
 // All site copy lives here, in English (en) and European Portuguese (pt).
 
 export const EMAIL = 'hello@webitlabs.eu'
-export const PRODUCT_VIDEO = './media/quadra-promo.mp4'
-export const PRODUCT_VIDEO_POSTER = './media/quadra-poster.jpg'
+export const PRODUCT_VIDEO = '/media/quadra-promo.mp4'
+export const PRODUCT_VIDEO_POSTER = '/media/quadra-poster.jpg'
 
 const en = {
   meta: {

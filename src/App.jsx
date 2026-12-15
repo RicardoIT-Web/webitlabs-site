@@ -11,23 +11,32 @@ const LangCtx = createContext(null)
 const useT = () => useContext(LangCtx).t
 const useLang = () => useContext(LangCtx)
 
-function initialLang() {
-  try {
-    const saved = localStorage.getItem('lang')
-    if (saved && content[saved]) return saved
-  } catch {}
-  return (navigator.language || '').toLowerCase().startsWith('pt') ? 'pt' : 'en'
-}
+export const langFromPath = (path) => (/^\/pt(\/|$)/.test(path) ? 'pt' : 'en')
+const pathFor = (code) => (code === 'pt' ? '/pt/' : '/')
 
-function LangProvider({ children }) {
-  const [lang, setLang] = useState(initialLang)
+function LangProvider({ initial = 'en', children }) {
+  const [lang, setLangState] = useState(initial)
   const t = content[lang]
+
+  const setLang = (code) => {
+    if (code === lang) return
+    setLangState(code)
+    try { window.history.pushState({}, '', pathFor(code) + window.location.hash) } catch {}
+  }
+
+  useEffect(() => {
+    const onPop = () => setLangState(langFromPath(window.location.pathname))
+    window.addEventListener('popstate', onPop)
+    return () => window.removeEventListener('popstate', onPop)
+  }, [])
+
   useEffect(() => {
     document.documentElement.lang = lang === 'pt' ? 'pt-PT' : 'en'
     document.title = t.meta.title
     document.querySelector('meta[name="description"]')?.setAttribute('content', t.meta.description)
-    try { localStorage.setItem('lang', lang) } catch {}
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', 'https://webitlabs.eu' + pathFor(lang))
   }, [lang, t])
+
   return <LangCtx.Provider value={{ lang, setLang, t }}>{children}</LangCtx.Provider>
 }
 
@@ -36,19 +45,21 @@ function LangToggle({ id }) {
   return (
     <div className="lang" role="group" aria-label={t.ui.language}>
       {LANGS.map((l) => (
-        <button
+        <a
           key={l.code}
-          type="button"
+          href={pathFor(l.code)}
+          hrefLang={l.code === 'pt' ? 'pt-PT' : 'en'}
+          lang={l.code === 'pt' ? 'pt-PT' : 'en'}
           className={lang === l.code ? 'on' : ''}
-          aria-pressed={lang === l.code}
+          aria-current={lang === l.code ? 'true' : undefined}
           title={l.name}
-          onClick={() => setLang(l.code)}
+          onClick={(e) => { e.preventDefault(); setLang(l.code) }}
         >
           {lang === l.code && (
             <motion.span layoutId={'lang-bg-' + id} className="lang-bg" transition={{ type: 'spring', stiffness: 450, damping: 32 }} />
           )}
           <span className="lang-label">{l.label}</span>
-        </button>
+        </a>
       ))}
     </div>
   )
@@ -446,9 +457,9 @@ function Hero() {
         </h1>
         <motion.p
           className="lead"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease, delay: 1.1 }}
+          initial={{ y: 14 }}
+          animate={{ y: 0 }}
+          transition={{ duration: 0.9, ease, delay: 0.5 }}
         >
           {hero.lead}
         </motion.p>
@@ -456,7 +467,7 @@ function Hero() {
           className="cta-row"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease, delay: 1.25 }}
+          transition={{ duration: 0.8, ease, delay: 0.7 }}
         >
           <Magnetic><a className="btn" href="#contact">{ui.startProject} <span className="arr">→</span></a></Magnetic>
           <Magnetic><a className="btn btn-ghost" href="#services">{ui.exploreServices}</a></Magnetic>
@@ -562,6 +573,36 @@ function Services() {
 
 /* ---------- Products (video) ---------- */
 
+// Loads nothing until the video is near the screen, then plays muted while visible.
+function LazyVideo({ label }) {
+  const ref = useRef(null)
+  useEffect(() => {
+    const v = ref.current
+    if (!v || !('IntersectionObserver' in window)) return
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) {
+        if (v.preload !== 'auto') { v.preload = 'auto'; v.load() }
+        v.play().catch(() => {})
+      } else if (!v.paused) v.pause()
+    }, { threshold: 0.35 })
+    io.observe(v)
+    return () => io.disconnect()
+  }, [])
+  return (
+    <video
+      ref={ref}
+      aria-label={label}
+      title={label}
+      src={PRODUCT_VIDEO}
+      poster={PRODUCT_VIDEO_POSTER}
+      width="1280"
+      height="720"
+      muted loop playsInline controls
+      preload="none"
+    />
+  )
+}
+
 function Products() {
   const { products, ui } = useT()
   const ref = useRef(null)
@@ -578,13 +619,7 @@ function Products() {
         <motion.div className="video-frame" style={{ scale, rotateX, borderRadius: radius }}>
           <div className="vf-top"><i /><i /><i /><span>{products.name} · {products.tagline}</span></div>
           {PRODUCT_VIDEO ? (
-            <video
-              aria-label={ui.videoLabel}
-              src={PRODUCT_VIDEO}
-              poster={PRODUCT_VIDEO_POSTER || undefined}
-              autoPlay muted loop playsInline controls
-              preload="metadata"
-            />
+            <LazyVideo label={ui.videoLabel} />
           ) : (
             <div className="video-placeholder">
               <motion.div
@@ -689,7 +724,7 @@ function Why() {
               whileHover={{ y: -6, rotate: i % 2 ? 1.5 : -1.5 }}
             >
               <span className={'why-dot d' + i} />
-              <h4>{p.title}</h4>
+              <h3>{p.title}</h3>
               <p>{p.text}</p>
             </motion.div>
           ))}
@@ -806,9 +841,9 @@ function Footer() {
   )
 }
 
-export default function App() {
+export default function App({ lang = 'en' }) {
   return (
-    <LangProvider>
+    <LangProvider initial={lang}>
       <ScrollBar />
       <Background />
       <Nav />
