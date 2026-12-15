@@ -126,11 +126,11 @@ function Logo() {
       >
         <defs>
           <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#7c5cff" /><stop offset="1" stopColor="#06b6d4" />
+            <stop offset="0" stopColor="#fdc300" /><stop offset="1" stopColor="#f39200" />
           </linearGradient>
         </defs>
         <rect x="2" y="2" width="28" height="28" rx="8" fill="url(#lg)" />
-        <path d="M9 11l3.2 10 3.8-8 3.8 8L23 11" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M9 11l3.2 10 3.8-8 3.8 8L23 11" fill="none" stroke="#121316" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
       </motion.svg>
       <span>WebIT<b>Labs</b></span>
     </a>
@@ -446,7 +446,7 @@ function ServiceCard({ s, i }) {
   const my = useMotionValue(50)
   const rx = useSpring(0, { stiffness: 200, damping: 20 })
   const ry = useSpring(0, { stiffness: 200, damping: 20 })
-  const spot = useMotionTemplate`radial-gradient(420px circle at ${mx}% ${my}%, rgba(124,92,255,.14), transparent 55%)`
+  const spot = useMotionTemplate`radial-gradient(420px circle at ${mx}% ${my}%, rgba(253,195,0,.18), transparent 55%)`
 
   return (
     <motion.article
