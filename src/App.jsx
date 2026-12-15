@@ -249,6 +249,7 @@ function ScrollBar() {
 
 /* ---------- Hero ---------- */
 
+const LOG = [1042, 1041, 1040]
 const FLOW = [{ label: 'New order' }, { label: 'ERP sync' }, { label: 'Invoice sent' }]
 
 function HeroCard() {
@@ -262,16 +263,12 @@ function HeroCard() {
   const glare = useMotionTemplate`radial-gradient(400px circle at ${gx} ${gy}, rgba(255,255,255,.7), transparent 50%)`
   // step: -1 = idle, 0..2 = running that step, 3 = all done
   const [step, setStep] = useState(-1)
-  const [log, setLog] = useState([{ id: 1041 }, { id: 1040 }, { id: 1039 }])
 
   useEffect(() => {
     let t
     if (step === -1) t = setTimeout(() => setStep(0), 900)
     else if (step < FLOW.length) t = setTimeout(() => setStep(step + 1), 1100)
-    else {
-      setLog((l) => [{ id: l[0].id + 1 }, ...l].slice(0, 3))
-      t = setTimeout(() => setStep(-1), 2200)
-    }
+    else t = setTimeout(() => setStep(-1), 2200)
     return () => clearTimeout(t)
   }, [step])
 
@@ -333,23 +330,13 @@ function HeroCard() {
             ))}
           </div>
           <div className="feed">
-            <AnimatePresence initial={false}>
-              {log.map((l) => (
-                <motion.div
-                  key={l.id}
-                  className="feed-row"
-                  layout
-                  initial={{ opacity: 0, y: -24, scale: 0.96 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, x: 40 }}
-                  transition={{ type: 'spring', stiffness: 260, damping: 24 }}
-                >
-                  <span className="feed-ok">✓</span>
-                  <span className="feed-text">Order #{l.id} processed</span>
-                  <span className="feed-tags"><em>Stock</em><em>Invoice</em><em>Email</em></span>
-                </motion.div>
-              ))}
-            </AnimatePresence>
+            {LOG.map((id) => (
+              <div key={id} className="feed-row">
+                <span className="feed-ok">✓</span>
+                <span className="feed-text">Order #{id} processed</span>
+                <span className="feed-tags"><em>Stock</em><em>Invoice</em><em>Email</em></span>
+              </div>
+            ))}
           </div>
           <p className="hc-note"><span className="ok" /> Automated, running 24/7</p>
         </div>
