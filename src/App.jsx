@@ -1,12 +1,58 @@
-import { Fragment, useEffect, useRef, useState } from 'react'
+import { Fragment, createContext, useContext, useEffect, useRef, useState } from 'react'
 import {
   motion, AnimatePresence, useScroll, useSpring, useTransform,
   useMotionValue, useMotionTemplate, useInView,
 } from 'motion/react'
-import {
-  EMAIL, PRODUCT_VIDEO, PRODUCT_VIDEO_POSTER, nav, hero, ticker,
-  services, steps, why, products, serviceOptions,
-} from './content.js'
+import { EMAIL, PRODUCT_VIDEO, PRODUCT_VIDEO_POSTER, content, LANGS } from './content.js'
+
+/* ---------- Language ---------- */
+
+const LangCtx = createContext(null)
+const useT = () => useContext(LangCtx).t
+const useLang = () => useContext(LangCtx)
+
+function initialLang() {
+  try {
+    const saved = localStorage.getItem('lang')
+    if (saved && content[saved]) return saved
+  } catch {}
+  return (navigator.language || '').toLowerCase().startsWith('pt') ? 'pt' : 'en'
+}
+
+function LangProvider({ children }) {
+  const [lang, setLang] = useState(initialLang)
+  const t = content[lang]
+  useEffect(() => {
+    document.documentElement.lang = lang === 'pt' ? 'pt-PT' : 'en'
+    document.title = t.meta.title
+    document.querySelector('meta[name="description"]')?.setAttribute('content', t.meta.description)
+    try { localStorage.setItem('lang', lang) } catch {}
+  }, [lang, t])
+  return <LangCtx.Provider value={{ lang, setLang, t }}>{children}</LangCtx.Provider>
+}
+
+function LangToggle({ id }) {
+  const { lang, setLang, t } = useLang()
+  return (
+    <div className="lang" role="group" aria-label={t.ui.language}>
+      {LANGS.map((l) => (
+        <button
+          key={l.code}
+          type="button"
+          className={lang === l.code ? 'on' : ''}
+          aria-pressed={lang === l.code}
+          title={l.name}
+          onClick={() => setLang(l.code)}
+        >
+          {lang === l.code && (
+            <motion.span layoutId={'lang-bg-' + id} className="lang-bg" transition={{ type: 'spring', stiffness: 450, damping: 32 }} />
+          )}
+          <span className="lang-label">{l.label}</span>
+        </button>
+      ))}
+    </div>
+  )
+}
 
 const ease = [0.22, 1, 0.36, 1]
 
@@ -137,9 +183,10 @@ function Logo() {
   )
 }
 
-const navIds = nav.map((n) => n.id)
+const navIds = content.en.nav.map((n) => n.id)
 
 function Nav() {
+  const { nav, ui } = useT()
   const active = useActiveSection(navIds)
   const [hovered, setHovered] = useState(null)
   const [open, setOpen] = useState(false)
@@ -170,7 +217,7 @@ function Nav() {
         transition={{ duration: 0.8, ease, delay: 0.2 }}
       >
         <Logo />
-        <nav className="pill" aria-label="Main" onPointerLeave={() => setHovered(null)}>
+        <nav className="pill" aria-label={ui.mainNav} onPointerLeave={() => setHovered(null)}>
           {nav.map((n) => (
             <a
               key={n.id}
@@ -187,15 +234,16 @@ function Nav() {
           ))}
         </nav>
         <Magnetic>
-          <a className="btn btn-sm nav-cta" href="#contact">Let's talk</a>
+          <a className="btn btn-sm nav-cta" href="#contact">{ui.letsTalk}</a>
         </Magnetic>
+        <LangToggle id="top" />
         <button
           className="menu-btn"
           aria-expanded={open}
           aria-controls="overlay-menu"
           onClick={() => setOpen((o) => !o)}
         >
-          <span className="menu-label">{open ? 'Close' : 'Menu'}</span>
+          <span className="menu-label">{open ? ui.close : ui.menu}</span>
           <span className={'menu-icon' + (open ? ' x' : '')}><i /><i /></span>
         </button>
       </motion.header>
@@ -210,7 +258,7 @@ function Nav() {
             exit={{ clipPath: 'circle(0% at calc(100% - 48px) 40px)' }}
             transition={{ duration: 0.7, ease }}
           >
-            <nav aria-label="Mobile">
+            <nav aria-label={ui.mobileNav}>
               {nav.map((n, i) => (
                 <motion.a
                   key={n.id}
@@ -234,6 +282,7 @@ function Nav() {
             >
               {EMAIL}
             </motion.a>
+            <div className="ov-lang"><LangToggle id="menu" /></div>
           </motion.div>
         )}
       </AnimatePresence>
@@ -250,9 +299,10 @@ function ScrollBar() {
 /* ---------- Hero ---------- */
 
 const LOG = [1042, 1041, 1040]
-const FLOW = [{ label: 'New order' }, { label: 'ERP sync' }, { label: 'Invoice sent' }]
+const FLOW_STEPS = 3
 
 function HeroCard() {
+  const { card } = useT()
   const ref = useRef(null)
   const mx = useMotionValue(0)
   const my = useMotionValue(0)
@@ -267,7 +317,7 @@ function HeroCard() {
   useEffect(() => {
     let t
     if (step === -1) t = setTimeout(() => setStep(0), 900)
-    else if (step < FLOW.length) t = setTimeout(() => setStep(step + 1), 1100)
+    else if (step < FLOW_STEPS) t = setTimeout(() => setStep(step + 1), 1100)
     else t = setTimeout(() => setStep(-1), 2200)
     return () => clearTimeout(t)
   }, [step])
@@ -295,8 +345,8 @@ function HeroCard() {
         <div className="hc-top"><i /><i /><i /><span>workflow.run</span></div>
         <div className="hc-body">
           <div className="flow">
-            {FLOW.map((f, i) => (
-              <div className="flow-seg" key={f.label}>
+            {card.flow.map((label, i) => (
+              <div className="flow-seg" key={i}>
                 <motion.div
                   className={'node' + (step === i ? ' active' : '') + (step > i ? ' done' : '')}
                   animate={{ scale: step === i ? 1.06 : 1, y: step === i ? -3 : 0 }}
@@ -313,9 +363,9 @@ function HeroCard() {
                       )}
                     </AnimatePresence>
                   </span>
-                  {f.label}
+                  {label}
                 </motion.div>
-                {i < FLOW.length - 1 && (
+                {i < FLOW_STEPS - 1 && (
                   <div className="wire">
                     <motion.span
                       className="wire-fill"
@@ -333,26 +383,26 @@ function HeroCard() {
             {LOG.map((id) => (
               <div key={id} className="feed-row">
                 <span className="feed-ok">✓</span>
-                <span className="feed-text">Order #{id} processed</span>
-                <span className="feed-tags"><em>Stock</em><em>Invoice</em><em>Email</em></span>
+                <span className="feed-text">{card.order(id)}</span>
+                <span className="feed-tags">{card.tags.map((g) => <em key={g}>{g}</em>)}</span>
               </div>
             ))}
           </div>
-          <p className="hc-note"><span className="ok" /> Automated, running 24/7</p>
+          <p className="hc-note"><span className="ok" /> {card.note}</p>
         </div>
         <motion.div
           className="float-chip c1"
           animate={{ y: [0, -12, 0] }}
           transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
         >
-          ⚡ Running on autopilot
+          {card.chip1}
         </motion.div>
         <motion.div
           className="float-chip c2"
           animate={{ y: [0, 12, 0] }}
           transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
         >
-          ✓ Synced with ERP
+          {card.chip2}
         </motion.div>
       </motion.div>
     </motion.div>
@@ -360,6 +410,7 @@ function HeroCard() {
 }
 
 function Hero() {
+  const { hero, ui } = useT()
   const ref = useRef(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
   const y = useTransform(scrollYProgress, [0, 1], [0, 160])
@@ -407,8 +458,8 @@ function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, ease, delay: 1.25 }}
         >
-          <Magnetic><a className="btn" href="#contact">Start a project <span className="arr">→</span></a></Magnetic>
-          <Magnetic><a className="btn btn-ghost" href="#services">Explore services</a></Magnetic>
+          <Magnetic><a className="btn" href="#contact">{ui.startProject} <span className="arr">→</span></a></Magnetic>
+          <Magnetic><a className="btn btn-ghost" href="#services">{ui.exploreServices}</a></Magnetic>
         </motion.div>
       </motion.div>
       <HeroCard />
@@ -417,6 +468,7 @@ function Hero() {
 }
 
 function Ticker() {
+  const { ticker } = useT()
   const items = [...ticker, ...ticker]
   return (
     <div className="ticker" aria-hidden="true">
@@ -497,11 +549,12 @@ function ServiceCard({ s, i }) {
 }
 
 function Services() {
+  const { services, servicesHead } = useT()
   return (
     <section id="services" className="section">
-      <SectionHead kicker="Services" title="Everything you need to go digital, under one roof." />
+      <SectionHead kicker={servicesHead.kicker} title={servicesHead.title} />
       <div className="cards">
-        {services.map((s, i) => <ServiceCard key={s.title} s={s} i={i} />)}
+        {services.map((s, i) => <ServiceCard key={s.icon} s={s} i={i} />)}
       </div>
     </section>
   )
@@ -510,6 +563,7 @@ function Services() {
 /* ---------- Products (video) ---------- */
 
 function Products() {
+  const { products, ui } = useT()
   const ref = useRef(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'center center'] })
   const scale = useTransform(scrollYProgress, [0, 1], [0.82, 1])
@@ -518,14 +572,14 @@ function Products() {
 
   return (
     <section id="products" className="section">
-      <SectionHead kicker="Products" title={products.title} center />
+      <SectionHead kicker={products.kicker} title={products.title} center />
       <Reveal className="products-lead"><p>{products.text}</p></Reveal>
       <div className="video-wrap" ref={ref}>
         <motion.div className="video-frame" style={{ scale, rotateX, borderRadius: radius }}>
           <div className="vf-top"><i /><i /><i /><span>{products.name} · {products.tagline}</span></div>
           {PRODUCT_VIDEO ? (
             <video
-              aria-label="Quadra product tour video"
+              aria-label={ui.videoLabel}
               src={PRODUCT_VIDEO}
               poster={PRODUCT_VIDEO_POSTER || undefined}
               autoPlay muted loop playsInline controls
@@ -540,7 +594,7 @@ function Products() {
               >
                 <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
               </motion.div>
-              <p>Product video coming soon</p>
+              <p>{ui.videoSoon}</p>
             </div>
           )}
         </motion.div>
@@ -553,9 +607,9 @@ function Products() {
         viewport={{ once: true, margin: '-60px' }}
         transition={{ staggerChildren: 0.07 }}
       >
-        {products.features.map((f) => (
+        {products.features.map((f, i) => (
           <motion.li
-            key={f.title}
+            key={i}
             variants={{ hidden: { opacity: 0, y: 30, scale: 0.9 }, show: { opacity: 1, y: 0, scale: 1, transition: { type: 'spring', stiffness: 160, damping: 18 } } }}
             whileHover={{ y: -4 }}
           >
@@ -574,20 +628,21 @@ function Products() {
 /* ---------- Process ---------- */
 
 function Process() {
+  const { steps, stepsHead } = useT()
   const ref = useRef(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 80%', 'end 60%'] })
   const line = useSpring(scrollYProgress, { stiffness: 100, damping: 25 })
 
   return (
     <section id="process" className="section">
-      <SectionHead kicker="How we work" title="From idea to live, in four clear steps." />
+      <SectionHead kicker={stepsHead.kicker} title={stepsHead.title} />
       <div className="steps" ref={ref}>
         <div className="steps-line"><motion.span style={{ scaleX: line }} /></div>
         <div className="steps-line v"><motion.span style={{ scaleY: line }} /></div>
         {steps.map((s, i) => (
           <motion.div
             className="step"
-            key={s.title}
+            key={i}
             initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-60px' }}
@@ -614,18 +669,19 @@ function Process() {
 /* ---------- Why ---------- */
 
 function Why() {
+  const { why } = useT()
   return (
     <section id="why" className="section">
       <div className="why">
         <div className="why-copy">
-          <SectionHead kicker="Why WebITLabs" title={why.title} />
+          <SectionHead kicker={why.kicker} title={why.title} />
           <Reveal delay={0.2}><p>{why.text}</p></Reveal>
         </div>
         <div className="why-grid">
           {why.points.map((p, i) => (
             <motion.div
               className="why-card"
-              key={p.title}
+              key={i}
               initial={{ opacity: 0, scale: 0.85, rotate: i % 2 ? 3 : -3 }}
               whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
               viewport={{ once: true, margin: '-60px' }}
@@ -655,7 +711,8 @@ function Field({ label, error, children }) {
 }
 
 function Contact() {
-  const [form, setForm] = useState({ name: '', email: '', service: serviceOptions[0], message: '' })
+  const { contact: c } = useT()
+  const [form, setForm] = useState({ name: '', email: '', service: 0, message: '' })
   const [errors, setErrors] = useState({})
   const [sent, setSent] = useState(false)
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }))
@@ -669,7 +726,7 @@ function Contact() {
     }
     setErrors(errs)
     if (Object.values(errs).some(Boolean)) return
-    const subject = `Project enquiry: ${form.service} (${form.name.trim()})`
+    const subject = c.subject(c.options[form.service], form.name.trim())
     const body = `${form.message.trim()}\n\n${form.name.trim()}\n${form.email.trim()}`
     window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
     setSent(true)
@@ -681,8 +738,8 @@ function Contact() {
     <section id="contact" className="section">
       <Reveal className="contact" y={60}>
         <div className="contact-copy">
-          <SectionHead kicker="Let's talk" title="Have a project in mind?" />
-          <p>Tell us a little about what you need and we will get back to you within one business day.</p>
+          <SectionHead kicker={c.kicker} title={c.title} />
+          <p>{c.text}</p>
           <a className="mail" href={'mailto:' + EMAIL}>{EMAIL}</a>
         </div>
         <AnimatePresence mode="wait">
@@ -699,24 +756,24 @@ function Contact() {
                 <motion.circle cx="26" cy="26" r="24" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.6 }} />
                 <motion.path d="M15 27l7 7 15-15" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.4, delay: 0.5 }} />
               </motion.svg>
-              <h3>Your email app should open now</h3>
-              <p>If it doesn't, write to us at <a href={'mailto:' + EMAIL}>{EMAIL}</a>.</p>
-              <button className="btn btn-ghost" onClick={() => setSent(false)}>Back to the form</button>
+              <h3>{c.sentTitle}</h3>
+              <p>{c.sentText} <a href={'mailto:' + EMAIL}>{EMAIL}</a>.</p>
+              <button className="btn btn-ghost" onClick={() => setSent(false)}>{c.back}</button>
             </motion.div>
           ) : (
             <motion.form key="form" className="form" onSubmit={submit} noValidate exit={{ opacity: 0, y: -10 }}>
-              <Field label="Name" error={errors.name}>
+              <Field label={c.name} error={errors.name}>
                 <input value={form.name} onChange={set('name')} autoComplete="name" aria-invalid={!!errors.name} />
               </Field>
-              <Field label="Email" error={errors.email}>
+              <Field label={c.email} error={errors.email}>
                 <input type="email" value={form.email} onChange={set('email')} autoComplete="email" aria-invalid={!!errors.email} />
               </Field>
-              <Field label="I'm interested in">
-                <select value={form.service} onChange={set('service')}>
-                  {serviceOptions.map((o) => <option key={o}>{o}</option>)}
+              <Field label={c.interest}>
+                <select value={form.service} onChange={(e) => setForm((f) => ({ ...f, service: Number(e.target.value) }))}>
+                  {c.options.map((o, i) => <option key={i} value={i}>{o}</option>)}
                 </select>
               </Field>
-              <Field label="Message" error={errors.message}>
+              <Field label={c.message} error={errors.message}>
                 <textarea rows={4} value={form.message} onChange={set('message')} aria-invalid={!!errors.message} />
               </Field>
               <motion.button
@@ -725,10 +782,10 @@ function Contact() {
                 animate={hasErr ? { x: [0, -8, 8, -6, 6, 0] } : {}}
                 transition={{ duration: 0.4 }}
               >
-                Send message <span className="arr">→</span>
+                {c.send} <span className="arr">→</span>
               </motion.button>
               <p className={'form-note' + (hasErr ? ' error' : '')} role="status">
-                {hasErr ? 'Please fill in your name, a valid email and a short message.' : 'This opens your email app with the message ready to send.'}
+                {hasErr ? c.error : c.note}
               </p>
             </motion.form>
           )}
@@ -739,18 +796,19 @@ function Contact() {
 }
 
 function Footer() {
+  const { ui } = useT()
   return (
     <footer className="footer">
       <Logo />
       <p>© {new Date().getFullYear()} WebITLabs · <a href={'mailto:' + EMAIL}>{EMAIL}</a></p>
-      <motion.a href="#top" className="to-top" whileHover={{ y: -4 }} aria-label="Back to top">↑</motion.a>
+      <motion.a href="#top" className="to-top" whileHover={{ y: -4 }} aria-label={ui.backToTop}>↑</motion.a>
     </footer>
   )
 }
 
 export default function App() {
   return (
-    <>
+    <LangProvider>
       <ScrollBar />
       <Background />
       <Nav />
@@ -764,6 +822,6 @@ export default function App() {
       </main>
       <Ticker />
       <Footer />
-    </>
+    </LangProvider>
   )
 }
