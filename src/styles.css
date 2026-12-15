@@ -1,5 +1,5 @@
 :root {
-  --bg: #f5f6fc;
+  --bg: #f8f9fc;
   --surface: rgba(255, 255, 255, 0.72);
   --surface-solid: #ffffff;
   --border: rgba(20, 24, 60, 0.08);
@@ -33,11 +33,12 @@ p { margin: 0; }
 /* Progress + background */
 .progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; background: var(--grad); transform-origin: 0 50%; z-index: 100; }
 .bg { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-.blob { position: absolute; border-radius: 50%; filter: blur(80px); opacity: .55; will-change: transform; }
+.blob { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .32; will-change: transform; }
 .b1 { width: 42vw; height: 42vw; background: #c4b5fd; top: -12vw; left: -8vw; }
 .b2 { width: 36vw; height: 36vw; background: #a5f3fc; top: 8vh; right: -10vw; }
-.b3 { width: 30vw; height: 30vw; background: #fbcfe8; bottom: -8vw; left: 28vw; opacity: .45; }
-.b4 { width: 26vw; height: 26vw; background: #bfdbfe; top: 45vh; left: -6vw; opacity: .5; }
+.b5 { width: 34vw; height: 34vw; background: #bbf7d0; bottom: -6vw; right: 6vw; opacity: .4; }
+.b3 { width: 30vw; height: 30vw; background: #fbcfe8; bottom: -8vw; left: 28vw; opacity: .22; }
+.b4 { width: 30vw; height: 30vw; background: #a7f3d0; top: 45vh; left: -6vw; opacity: .38; }
 .dots {
   position: absolute; inset: 0;
   background-image: radial-gradient(rgba(18, 21, 58, .09) 1px, transparent 1px);
