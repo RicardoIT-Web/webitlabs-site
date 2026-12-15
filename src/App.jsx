@@ -249,6 +249,8 @@ function ScrollBar() {
 
 /* ---------- Hero ---------- */
 
+const FLOW = [{ label: 'New order' }, { label: 'ERP sync' }, { label: 'Invoice sent' }]
+
 function HeroCard() {
   const ref = useRef(null)
   const mx = useMotionValue(0)
@@ -258,7 +260,21 @@ function HeroCard() {
   const gx = useTransform(mx, [-0.5, 0.5], ['0%', '100%'])
   const gy = useTransform(my, [-0.5, 0.5], ['0%', '100%'])
   const glare = useMotionTemplate`radial-gradient(400px circle at ${gx} ${gy}, rgba(255,255,255,.7), transparent 50%)`
-  const bars = [38, 52, 45, 68, 60, 82, 94]
+  const [step, setStep] = useState(0)
+  const [log, setLog] = useState([{ id: 1041 }, { id: 1040 }, { id: 1039 }])
+
+  useEffect(() => {
+    const t = setInterval(() => {
+      setStep((s) => {
+        if (s >= FLOW.length) {
+          setLog((l) => [{ id: l[0].id + 1 }, ...l].slice(0, 3))
+          return 0
+        }
+        return s + 1
+      })
+    }, 1100)
+    return () => clearInterval(t)
+  }, [])
 
   return (
     <motion.div
@@ -283,36 +299,56 @@ function HeroCard() {
         <div className="hc-top"><i /><i /><i /><span>workflow.run</span></div>
         <div className="hc-body">
           <div className="flow">
-            {['New order', 'ERP sync', 'Invoice sent'].map((t, i) => (
-              <div className="flow-seg" key={t}>
+            {FLOW.map((f, i) => (
+              <div className="flow-seg" key={f.label}>
                 <motion.div
-                  className={'node n' + i}
-                  animate={{ boxShadow: ['0 0 0 0 rgba(124,92,255,0)', '0 0 0 8px rgba(124,92,255,.15)', '0 0 0 0 rgba(124,92,255,0)'] }}
-                  transition={{ duration: 2.4, repeat: Infinity, delay: i * 0.8 }}
+                  className={'node' + (step === i ? ' active' : '') + (step > i ? ' done' : '')}
+                  animate={{ scale: step === i ? 1.08 : 1, y: step === i ? -3 : 0 }}
+                  transition={{ type: 'spring', stiffness: 320, damping: 18 }}
                 >
-                  {t}
+                  <span className="node-ico">
+                    <AnimatePresence mode="wait" initial={false}>
+                      {step > i ? (
+                        <motion.span key="ok" initial={{ scale: 0, rotate: -90 }} animate={{ scale: 1, rotate: 0 }} exit={{ scale: 0 }}>✓</motion.span>
+                      ) : step === i ? (
+                        <motion.span key="spin" className="spinner" animate={{ rotate: 360 }} transition={{ duration: 0.9, repeat: Infinity, ease: 'linear' }} />
+                      ) : (
+                        <motion.span key="idle" className="idle" initial={{ scale: 0 }} animate={{ scale: 1 }} />
+                      )}
+                    </AnimatePresence>
+                  </span>
+                  {f.label}
                 </motion.div>
-                {i < 2 && (
+                {i < FLOW.length - 1 && (
                   <div className="wire">
                     <motion.span
-                      className="packet"
-                      animate={{ left: ['0%', '100%'], opacity: [0, 1, 1, 0] }}
-                      transition={{ duration: 1.6, repeat: Infinity, ease: 'easeInOut', delay: i * 0.8 }}
+                      className="wire-fill"
+                      animate={{ scaleX: step > i ? 1 : 0 }}
+                      transition={{ duration: 0.5, ease }}
                     />
                   </div>
                 )}
               </div>
             ))}
           </div>
-          <div className="bars">
-            {bars.map((h, i) => (
-              <motion.span
-                key={i}
-                initial={{ height: 0 }}
-                animate={{ height: [`${h}%`, `${Math.max(20, h - 18)}%`, `${h}%`] }}
-                transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut', delay: 1.4 + i * 0.12 }}
-              />
-            ))}
+          <div className="feed">
+            <AnimatePresence initial={false}>
+              {log.map((l) => (
+                <motion.div
+                  key={l.id}
+                  className="feed-row"
+                  layout
+                  initial={{ opacity: 0, y: -24, scale: 0.96 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, x: 40 }}
+                  transition={{ type: 'spring', stiffness: 260, damping: 24 }}
+                >
+                  <span className="feed-ok">✓</span>
+                  <span className="feed-text">Order #{l.id} processed</span>
+                  <span className="feed-tags"><em>Stock</em><em>Invoice</em><em>Email</em></span>
+                </motion.div>
+              ))}
+            </AnimatePresence>
           </div>
           <p className="hc-note"><span className="ok" /> Automated, running 24/7</p>
         </div>
@@ -321,7 +357,7 @@ function HeroCard() {
           animate={{ y: [0, -12, 0] }}
           transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
         >
-          ⚡ 3 tasks automated
+          ⚡ Running on autopilot
         </motion.div>
         <motion.div
           className="float-chip c2"
