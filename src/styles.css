@@ -123,7 +123,7 @@ h1 { font-size: clamp(2.6rem, 7.4vw, 6rem); font-weight: 800; letter-spacing: -0
 
 .hero-stage { margin-top: clamp(56px, 8vw, 96px); width: min(760px, 100%); perspective: 1200px; }
 .hero-card {
-  position: relative; transform-style: preserve-3d; text-align: left;
+  position: relative; max-width: 100%; min-width: 0; transform-style: preserve-3d; text-align: left;
   border-radius: var(--radius); background: rgba(255,255,255,.85); border: 1px solid rgba(255,255,255,.9);
   box-shadow: var(--shadow-lg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
 }
@@ -133,7 +133,7 @@ h1 { font-size: clamp(2.6rem, 7.4vw, 6rem); font-weight: 800; letter-spacing: -0
 .hc-top i:nth-child(2), .vf-top i:nth-child(2) { background: #febc2e; }
 .hc-top i:nth-child(3), .vf-top i:nth-child(3) { background: #28c840; }
 .hc-top span, .vf-top span { margin-left: 10px; }
-.hc-body { padding: clamp(18px, 4vw, 32px); display: grid; gap: 26px; }
+.hc-body { padding: clamp(18px, 4vw, 32px); display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; }
 .flow { display: flex; align-items: center; }
 .flow-seg { display: flex; align-items: center; flex: 1; }
 .flow-seg:last-child { flex: none; }
@@ -147,7 +147,7 @@ h1 { font-size: clamp(2.6rem, 7.4vw, 6rem); font-weight: 800; letter-spacing: -0
 .idle { width: 10px; height: 10px; border-radius: 50%; background: rgba(18,19,22,.15); }
 .wire { position: relative; flex: 1; min-width: 14px; height: 3px; background: rgba(18,19,22,.08); margin: 0 6px; border-radius: 3px; overflow: hidden; }
 .wire-fill { position: absolute; inset: 0; background: var(--grad); transform-origin: 0 50%; }
-.feed { display: grid; gap: 10px; min-height: 162px; align-content: start; }
+.feed { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; min-height: 162px; align-content: start; }
 .feed-row { display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-radius: 14px; background: #fff; border: 1px solid var(--border); box-shadow: 0 4px 14px -8px rgba(18,19,22,.15); font-size: .88rem; }
 .feed-ok { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: rgba(120,172,28,.12); color: #5a8a10; font-size: .75rem; font-weight: 700; flex: none; }
 .feed-text { font-weight: 600; white-space: nowrap; }
@@ -271,6 +271,13 @@ h1 { font-size: clamp(2.6rem, 7.4vw, 6rem); font-weight: 800; letter-spacing: -0
   .cta-row > span { flex: 1 1 220px; }
   .cta-row .btn { width: 100%; }
   .node { padding: 8px 9px; font-size: .74rem; }
+  /* Longer (PT) labels: let the steps shrink and wrap instead of overflowing */
+  .flow-seg, .flow-seg:last-child { flex: 0 1 auto; min-width: 0; }
+  .flow-seg:not(:last-child) { flex: 1 1 auto; }
+  .node { flex: 0 1 auto; min-width: 0; white-space: normal; line-height: 1.2; text-align: center; justify-content: center; }
+  .wire { min-width: 10px; margin: 0 4px; }
+  .feed-row { gap: 10px; padding: 10px 12px; font-size: .82rem; }
+  .feed-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
   .feed-tags em:nth-child(n+2) { display: none; }
   .node-ico { display: none; }
   .feed { min-height: 150px; }
@@ -329,4 +336,15 @@ h1 { font-size: clamp(2.6rem, 7.4vw, 6rem); font-weight: 800; letter-spacing: -0
   .video-play { padding-bottom: 10px; }
   .vp-icon { width: 44px; }
   .vp-text { padding: 5px 12px; font-size: .85rem; }
+}
+@media (max-width: 380px) {
+  .node { padding: 7px 6px; font-size: .68rem; }
+  .wire { min-width: 6px; margin: 0 3px; }
+  .feed-row { gap: 8px; padding: 9px 10px; }
+}
+/* Mobile polish: keep the video title bar on one line, centre wrapped button text */
+.vf-top span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.btn { text-align: center; }
+@media (max-width: 680px) {
+  .products-cta .btn { width: 100%; }
 }

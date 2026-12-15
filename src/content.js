@@ -161,7 +161,7 @@ const pt = {
     lead: 'Websites, aplicações, sistemas ERP à medida e fluxos de trabalho automatizados. Desenhados, desenvolvidos e publicados de ponta a ponta, para que passe menos tempo em tarefas repetitivas e mais tempo a crescer.',
   },
   card: {
-    flow: ['Nova encomenda', 'Sincronização ERP', 'Fatura enviada'],
+    flow: ['Nova encomenda', 'ERP atualizado', 'Fatura enviada'],
     order: (id) => `Encomenda #${id} processada`,
     tags: ['Stock', 'Fatura', 'Email'],
     note: 'Automatizado, a funcionar 24/7',
