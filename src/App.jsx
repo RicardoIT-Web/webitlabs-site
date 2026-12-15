@@ -574,32 +574,50 @@ function Services() {
 /* ---------- Products (video) ---------- */
 
 // Loads nothing until the video is near the screen, then plays muted while visible.
-function LazyVideo({ label }) {
+function LazyVideo({ label, playLabel }) {
   const ref = useRef(null)
+  const [started, setStarted] = useState(false)
+  // Pause (never auto-resume) when the video scrolls out of view.
   useEffect(() => {
     const v = ref.current
-    if (!v || !('IntersectionObserver' in window)) return
-    const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) {
-        if (v.preload !== 'auto') { v.preload = 'auto'; v.load() }
-        v.play().catch(() => {})
-      } else if (!v.paused) v.pause()
-    }, { threshold: 0.35 })
+    if (!v || !started || !('IntersectionObserver' in window)) return
+    const io = new IntersectionObserver(([e]) => { if (!e.isIntersecting && !v.paused) v.pause() }, { threshold: 0.2 })
     io.observe(v)
     return () => io.disconnect()
-  }, [])
+  }, [started])
+  const start = () => {
+    const v = ref.current
+    if (!v) return
+    v.muted = false
+    v.volume = 1
+    setStarted(true)
+    v.play().catch(() => {})
+  }
   return (
-    <video
-      ref={ref}
-      aria-label={label}
-      title={label}
-      src={PRODUCT_VIDEO}
-      poster={PRODUCT_VIDEO_POSTER}
-      width="1280"
-      height="720"
-      muted loop playsInline controls
-      preload="none"
-    />
+    <div className="video-box">
+      <video
+        ref={ref}
+        aria-label={label}
+        title={label}
+        src={PRODUCT_VIDEO}
+        poster={PRODUCT_VIDEO_POSTER}
+        width="1280"
+        height="720"
+        playsInline
+        controls={started}
+        preload="none"
+      />
+      {!started && (
+        <button type="button" className="video-play" onClick={start} aria-label={playLabel}>
+          <span className="vp-row">
+          <span className="vp-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg>
+          </span>
+          <span className="vp-text">{playLabel}</span>
+          </span>
+        </button>
+      )}
+    </div>
   )
 }
 
@@ -619,7 +637,7 @@ function Products() {
         <motion.div className="video-frame" style={{ scale, rotateX, borderRadius: radius }}>
           <div className="vf-top"><i /><i /><i /><span>{products.name} · {products.tagline}</span></div>
           {PRODUCT_VIDEO ? (
-            <LazyVideo label={ui.videoLabel} />
+            <LazyVideo label={ui.videoLabel} playLabel={ui.playVideo} />
           ) : (
             <div className="video-placeholder">
               <motion.div

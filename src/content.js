@@ -27,6 +27,7 @@ const en = {
     mainNav: 'Main',
     mobileNav: 'Mobile',
     videoLabel: 'Quadra product tour video',
+    playVideo: 'Play the tour',
     videoSoon: 'Product video coming soon',
   },
   hero: {
@@ -149,6 +150,7 @@ const pt = {
     mainNav: 'Principal',
     mobileNav: 'Móvel',
     videoLabel: 'Vídeo de apresentação do Quadra',
+    playVideo: 'Ver o vídeo',
     videoSoon: 'Vídeo do produto em breve',
   },
   hero: {
