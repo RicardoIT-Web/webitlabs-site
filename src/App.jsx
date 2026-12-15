@@ -260,21 +260,20 @@ function HeroCard() {
   const gx = useTransform(mx, [-0.5, 0.5], ['0%', '100%'])
   const gy = useTransform(my, [-0.5, 0.5], ['0%', '100%'])
   const glare = useMotionTemplate`radial-gradient(400px circle at ${gx} ${gy}, rgba(255,255,255,.7), transparent 50%)`
-  const [step, setStep] = useState(0)
+  // step: -1 = idle, 0..2 = running that step, 3 = all done
+  const [step, setStep] = useState(-1)
   const [log, setLog] = useState([{ id: 1041 }, { id: 1040 }, { id: 1039 }])
 
   useEffect(() => {
-    const t = setInterval(() => {
-      setStep((s) => {
-        if (s >= FLOW.length) {
-          setLog((l) => [{ id: l[0].id + 1 }, ...l].slice(0, 3))
-          return 0
-        }
-        return s + 1
-      })
-    }, 1100)
-    return () => clearInterval(t)
-  }, [])
+    let t
+    if (step === -1) t = setTimeout(() => setStep(0), 900)
+    else if (step < FLOW.length) t = setTimeout(() => setStep(step + 1), 1100)
+    else {
+      setLog((l) => [{ id: l[0].id + 1 }, ...l].slice(0, 3))
+      t = setTimeout(() => setStep(-1), 2200)
+    }
+    return () => clearTimeout(t)
+  }, [step])
 
   return (
     <motion.div
@@ -303,17 +302,17 @@ function HeroCard() {
               <div className="flow-seg" key={f.label}>
                 <motion.div
                   className={'node' + (step === i ? ' active' : '') + (step > i ? ' done' : '')}
-                  animate={{ scale: step === i ? 1.08 : 1, y: step === i ? -3 : 0 }}
-                  transition={{ type: 'spring', stiffness: 320, damping: 18 }}
+                  animate={{ scale: step === i ? 1.06 : 1, y: step === i ? -3 : 0 }}
+                  transition={{ type: 'spring', stiffness: 260, damping: 22 }}
                 >
                   <span className="node-ico">
                     <AnimatePresence mode="wait" initial={false}>
                       {step > i ? (
-                        <motion.span key="ok" initial={{ scale: 0, rotate: -90 }} animate={{ scale: 1, rotate: 0 }} exit={{ scale: 0 }}>✓</motion.span>
+                        <motion.span key="ok" initial={{ scale: 0, rotate: -90 }} animate={{ scale: 1, rotate: 0 }} exit={{ opacity: 0, scale: 0.6, transition: { duration: 0.35, delay: i * 0.12 } }}>✓</motion.span>
                       ) : step === i ? (
-                        <motion.span key="spin" className="spinner" animate={{ rotate: 360 }} transition={{ duration: 0.9, repeat: Infinity, ease: 'linear' }} />
+                        <motion.span key="spin" className="spinner" initial={{ opacity: 0 }} animate={{ opacity: 1, rotate: 360 }} exit={{ opacity: 0 }} transition={{ rotate: { duration: 0.9, repeat: Infinity, ease: 'linear' }, opacity: { duration: 0.2 } }} />
                       ) : (
-                        <motion.span key="idle" className="idle" initial={{ scale: 0 }} animate={{ scale: 1 }} />
+                        <motion.span key="idle" className="idle" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }} />
                       )}
                     </AnimatePresence>
                   </span>
@@ -323,8 +322,10 @@ function HeroCard() {
                   <div className="wire">
                     <motion.span
                       className="wire-fill"
-                      animate={{ scaleX: step > i ? 1 : 0 }}
-                      transition={{ duration: 0.5, ease }}
+                      animate={step > i ? { scaleX: 1, opacity: 1 } : { scaleX: 0, opacity: 0 }}
+                      transition={step > i
+                        ? { duration: 0.5, ease }
+                        : { opacity: { duration: 0.4, delay: i * 0.12 }, scaleX: { duration: 0, delay: 0.4 + i * 0.12 } }}
                     />
                   </div>
                 )}

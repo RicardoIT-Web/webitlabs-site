@@ -130,7 +130,7 @@ h1 { font-size: clamp(2.6rem, 7.4vw, 6rem); font-weight: 800; letter-spacing: -0
 .flow { display: flex; align-items: center; }
 .flow-seg { display: flex; align-items: center; flex: 1; }
 .flow-seg:last-child { flex: none; }
-.node { flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 9px 13px; border-radius: 12px; background: #fff; border: 1px solid var(--border); font-size: .86rem; font-weight: 600; white-space: nowrap; color: var(--muted); transition: border-color .3s, color .3s, box-shadow .3s; }
+.node { flex: none; display: inline-flex; align-items: center; gap: 8px; padding: 9px 13px; border-radius: 12px; background: #fff; border: 1px solid var(--border); font-size: .86rem; font-weight: 600; white-space: nowrap; color: var(--muted); transition: border-color .5s, color .5s, box-shadow .5s; }
 .node.active { color: var(--text); border-color: rgba(124,92,255,.6); box-shadow: 0 8px 24px -8px rgba(124,92,255,.5); }
 .node.done { color: var(--text); border-color: rgba(16,185,129,.45); }
 .node-ico { display: grid; place-items: center; width: 18px; height: 18px; flex: none; }
