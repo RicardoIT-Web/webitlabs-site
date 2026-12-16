@@ -1,3 +1,9 @@
+/* Self-hosted fonts (latin subset, only the weights we use) + metric-matched fallbacks to avoid layout shift */
+@font-face { font-family: "Inter"; src: url("/fonts/inter-latin-var.woff2") format("woff2"); font-weight: 400 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Sora"; src: url("/fonts/sora-latin-var.woff2") format("woff2"); font-weight: 600 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "Inter Fallback"; src: local("Arial"), local("Helvetica"), local("Liberation Sans"); size-adjust: 106.8%; ascent-override: 90.7%; descent-override: 22.6%; line-gap-override: 0%; }
+@font-face { font-family: "Sora Fallback"; src: local("Arial"), local("Helvetica"), local("Liberation Sans"); size-adjust: 114.1%; ascent-override: 85%; descent-override: 25.4%; line-gap-override: 0%; }
+
 :root {
   --bg: #f6f6f4;
   --surface: rgba(255, 255, 255, 0.72);
@@ -21,8 +27,8 @@
   --radius: 24px;
   --max: 1180px;
   --pad: clamp(20px, 5vw, 48px);
-  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --display: "Sora", var(--font);
+  --font: "Inter", "Inter Fallback", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --display: "Sora", "Sora Fallback", "Inter", "Inter Fallback", system-ui, sans-serif;
 }
 
 *, *::before, *::after { box-sizing: border-box; }

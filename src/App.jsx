@@ -1,6 +1,6 @@
 import { Fragment, createContext, useContext, useEffect, useRef, useState } from 'react'
 import {
-  motion, AnimatePresence, useScroll, useSpring, useTransform,
+  m, LazyMotion, AnimatePresence, useScroll, useSpring, useTransform,
   useMotionValue, useMotionTemplate, useInView,
 } from 'motion/react'
 import { EMAIL, PRODUCT_VIDEO, PRODUCT_VIDEO_POSTER, content, LANGS } from './content.js'
@@ -56,7 +56,7 @@ function LangToggle({ id }) {
           onClick={(e) => { e.preventDefault(); setLang(l.code) }}
         >
           {lang === l.code && (
-            <motion.span layoutId={'lang-bg-' + id} className="lang-bg" transition={{ type: 'spring', stiffness: 450, damping: 32 }} />
+            <m.span layoutId={'lang-bg-' + id} className="lang-bg" transition={{ type: 'spring', stiffness: 450, damping: 32 }} />
           )}
           <span className="lang-label">{l.label}</span>
         </a>
@@ -88,7 +88,7 @@ function Magnetic({ children, strength = 0.3 }) {
   const x = useSpring(0, { stiffness: 200, damping: 15 })
   const y = useSpring(0, { stiffness: 200, damping: 15 })
   return (
-    <motion.span
+    <m.span
       ref={ref}
       style={{ x, y, display: 'inline-flex' }}
       onPointerMove={(e) => {
@@ -100,12 +100,12 @@ function Magnetic({ children, strength = 0.3 }) {
       onPointerLeave={() => { x.set(0); y.set(0) }}
     >
       {children}
-    </motion.span>
+    </m.span>
   )
 }
 
 function Reveal({ children, delay = 0, y = 40, className, as = 'div' }) {
-  const M = motion[as]
+  const M = m[as]
   return (
     <M
       className={className}
@@ -124,7 +124,7 @@ function SectionHead({ kicker, title, center }) {
   return (
     <div className={'section-head' + (center ? ' center' : '')}>
       <Reveal as="p" className="kicker">{kicker}</Reveal>
-      <motion.h2
+      <m.h2
         initial="hidden"
         whileInView="show"
         viewport={{ once: true, margin: '-80px' }}
@@ -133,16 +133,16 @@ function SectionHead({ kicker, title, center }) {
         {words.map((w, i) => (
           <Fragment key={i}>
             <span className="word-mask">
-              <motion.span
+              <m.span
                 className="word"
                 variants={{ hidden: { y: '110%' }, show: { y: 0, transition: { duration: 0.8, ease } } }}
               >
                 {w}
-              </motion.span>
+              </m.span>
             </span>{' '}
           </Fragment>
         ))}
-      </motion.h2>
+      </m.h2>
     </div>
   )
 }
@@ -159,7 +159,7 @@ function Background() {
         { c: 'b4', x: [0, -80, 100, 0], y: [0, 60, -90, 0], d: 28 },
         { c: 'b5', x: [0, -120, 60, 0], y: [0, -140, -60, 0], d: 32 },
       ].map((b) => (
-        <motion.div
+        <m.div
           key={b.c}
           className={'blob ' + b.c}
           animate={{ x: b.x, y: b.y, scale: [1, 1.15, 0.95, 1] }}
@@ -176,7 +176,7 @@ function Background() {
 function Logo() {
   return (
     <a className="logo" href="#top" aria-label="WebITLabs home">
-      <motion.svg
+      <m.svg
         className="mark" viewBox="0 0 32 32" aria-hidden="true"
         whileHover={{ rotate: -12, scale: 1.1 }}
         transition={{ type: 'spring', stiffness: 300, damping: 12 }}
@@ -188,7 +188,7 @@ function Logo() {
         </defs>
         <rect x="2" y="2" width="28" height="28" rx="8" fill="url(#lg)" />
         <path d="M9 11l3.2 10 3.8-8 3.8 8L23 11" fill="none" stroke="#121316" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
-      </motion.svg>
+      </m.svg>
       <span>WebIT<b>Labs</b></span>
     </a>
   )
@@ -221,7 +221,7 @@ function Nav() {
 
   return (
     <>
-      <motion.header
+      <m.header
         className={'nav' + (scrolled ? ' scrolled' : '')}
         initial={{ y: -80, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
@@ -238,7 +238,7 @@ function Nav() {
               onPointerEnter={() => setHovered(n.id)}
             >
               {shown === n.id && (
-                <motion.span layoutId="pill-bg" className="pill-bg" transition={{ type: 'spring', stiffness: 400, damping: 32 }} />
+                <m.span layoutId="pill-bg" className="pill-bg" transition={{ type: 'spring', stiffness: 400, damping: 32 }} />
               )}
               <span className="pill-label">{n.label}</span>
             </a>
@@ -257,11 +257,11 @@ function Nav() {
           <span className="menu-label">{open ? ui.close : ui.menu}</span>
           <span className={'menu-icon' + (open ? ' x' : '')}><i /><i /></span>
         </button>
-      </motion.header>
+      </m.header>
 
       <AnimatePresence>
         {open && (
-          <motion.div
+          <m.div
             id="overlay-menu"
             className="overlay"
             initial={{ clipPath: 'circle(0% at calc(100% - 48px) 40px)' }}
@@ -271,7 +271,7 @@ function Nav() {
           >
             <nav aria-label={ui.mobileNav}>
               {nav.map((n, i) => (
-                <motion.a
+                <m.a
                   key={n.id}
                   href={'#' + n.id}
                   onClick={() => setOpen(false)}
@@ -281,10 +281,10 @@ function Nav() {
                 >
                   <span className="ov-num">{String(i + 1).padStart(2, '0')}</span>
                   {n.label}
-                </motion.a>
+                </m.a>
               ))}
             </nav>
-            <motion.a
+            <m.a
               className="ov-mail"
               href={'mailto:' + EMAIL}
               initial={{ opacity: 0 }}
@@ -292,8 +292,8 @@ function Nav() {
               transition={{ delay: 0.6 }}
             >
               {EMAIL}
-            </motion.a>
-          </motion.div>
+            </m.a>
+          </m.div>
         )}
       </AnimatePresence>
     </>
@@ -303,7 +303,7 @@ function Nav() {
 function ScrollBar() {
   const { scrollYProgress } = useScroll()
   const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 30 })
-  return <motion.div className="progress" style={{ scaleX }} />
+  return <m.div className="progress" style={{ scaleX }} />
 }
 
 /* ---------- Hero ---------- */
@@ -333,13 +333,13 @@ function HeroCard() {
   }, [step])
 
   return (
-    <motion.div
+    <m.div
       className="hero-stage"
       initial={{ opacity: 0, y: 80, scale: 0.92 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
       transition={{ duration: 1.2, ease, delay: 0.9 }}
     >
-      <motion.div
+      <m.div
         ref={ref}
         className="hero-card"
         style={{ rotateX: rx, rotateY: ry }}
@@ -351,13 +351,13 @@ function HeroCard() {
         onPointerLeave={() => { mx.set(0); my.set(0) }}
         aria-hidden="true"
       >
-        <motion.div className="glare" style={{ background: glare }} />
+        <m.div className="glare" style={{ background: glare }} />
         <div className="hc-top"><i /><i /><i /><span>workflow.run</span></div>
         <div className="hc-body">
           <div className="flow">
             {card.flow.map((label, i) => (
               <div className="flow-seg" key={i}>
-                <motion.div
+                <m.div
                   className={'node' + (step === i ? ' active' : '') + (step > i ? ' done' : '')}
                   animate={{ scale: step === i ? 1.06 : 1, y: step === i ? -3 : 0 }}
                   transition={{ type: 'spring', stiffness: 260, damping: 22 }}
@@ -365,19 +365,19 @@ function HeroCard() {
                   <span className="node-ico">
                     <AnimatePresence mode="wait" initial={false}>
                       {step > i ? (
-                        <motion.span key="ok" initial={{ scale: 0, rotate: -90 }} animate={{ scale: 1, rotate: 0 }} exit={{ opacity: 0, scale: 0.6, transition: { duration: 0.35, delay: i * 0.12 } }}>✓</motion.span>
+                        <m.span key="ok" initial={{ scale: 0, rotate: -90 }} animate={{ scale: 1, rotate: 0 }} exit={{ opacity: 0, scale: 0.6, transition: { duration: 0.35, delay: i * 0.12 } }}>✓</m.span>
                       ) : step === i ? (
-                        <motion.span key="spin" className="spinner" initial={{ opacity: 0 }} animate={{ opacity: 1, rotate: 360 }} exit={{ opacity: 0 }} transition={{ rotate: { duration: 0.9, repeat: Infinity, ease: 'linear' }, opacity: { duration: 0.2 } }} />
+                        <m.span key="spin" className="spinner" initial={{ opacity: 0 }} animate={{ opacity: 1, rotate: 360 }} exit={{ opacity: 0 }} transition={{ rotate: { duration: 0.9, repeat: Infinity, ease: 'linear' }, opacity: { duration: 0.2 } }} />
                       ) : (
-                        <motion.span key="idle" className="idle" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }} />
+                        <m.span key="idle" className="idle" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.3 }} />
                       )}
                     </AnimatePresence>
                   </span>
                   {label}
-                </motion.div>
+                </m.div>
                 {i < FLOW_STEPS - 1 && (
                   <div className="wire">
-                    <motion.span
+                    <m.span
                       className="wire-fill"
                       animate={step > i ? { scaleX: 1, opacity: 1 } : { scaleX: 0, opacity: 0 }}
                       transition={step > i
@@ -400,22 +400,22 @@ function HeroCard() {
           </div>
           <p className="hc-note"><span className="ok" /> {card.note}</p>
         </div>
-        <motion.div
+        <m.div
           className="float-chip c1"
           animate={{ y: [0, -12, 0] }}
           transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
         >
           {card.chip1}
-        </motion.div>
-        <motion.div
+        </m.div>
+        <m.div
           className="float-chip c2"
           animate={{ y: [0, 12, 0] }}
           transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
         >
           {card.chip2}
-        </motion.div>
-      </motion.div>
-    </motion.div>
+        </m.div>
+      </m.div>
+    </m.div>
   )
 }
 
@@ -429,40 +429,40 @@ function Hero() {
 
   return (
     <section className="hero" id="top" ref={ref}>
-      <motion.div style={{ y, opacity }} className="hero-copy">
-        <motion.p
+      <m.div style={{ y, opacity }} className="hero-copy">
+        <m.p
           className="eyebrow"
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.6, ease, delay: 0.3 }}
         >
           <span className="dot" /> {hero.eyebrow}
-        </motion.p>
+        </m.p>
         <h1 aria-label={`${hero.before} ${hero.highlight} ${hero.after}`}>
           {words.map(([w, hl], i) => (
             <Fragment key={i}>
               <span className="word-mask" aria-hidden="true">
-                <motion.span
+                <m.span
                   className={'word' + (hl ? ' grad' : '')}
                   initial={{ y: '110%', rotate: 6 }}
                   animate={{ y: 0, rotate: 0 }}
                   transition={{ duration: 1, ease, delay: 0.4 + i * 0.07 }}
                 >
                   {w}
-                </motion.span>
+                </m.span>
               </span>{' '}
             </Fragment>
           ))}
         </h1>
-        <motion.p
+        <m.p
           className="lead"
           initial={{ y: 14 }}
           animate={{ y: 0 }}
           transition={{ duration: 0.9, ease, delay: 0.5 }}
         >
           {hero.lead}
-        </motion.p>
-        <motion.div
+        </m.p>
+        <m.div
           className="cta-row"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -470,8 +470,8 @@ function Hero() {
         >
           <Magnetic><a className="btn" href="#contact">{ui.startProject} <span className="arr">→</span></a></Magnetic>
           <Magnetic><a className="btn btn-ghost" href="#services">{ui.exploreServices}</a></Magnetic>
-        </motion.div>
-      </motion.div>
+        </m.div>
+      </m.div>
       <HeroCard />
     </section>
   )
@@ -482,13 +482,13 @@ function Ticker() {
   const items = [...ticker, ...ticker]
   return (
     <div className="ticker" aria-hidden="true">
-      <motion.div
+      <m.div
         className="track"
         animate={{ x: ['0%', '-50%'] }}
         transition={{ duration: 30, repeat: Infinity, ease: 'linear' }}
       >
         {items.map((t, i) => <span key={i}>{t}<em>✦</em></span>)}
-      </motion.div>
+      </m.div>
     </div>
   )
 }
@@ -511,7 +511,7 @@ function ServiceCard({ s, i }) {
   const spot = useMotionTemplate`radial-gradient(420px circle at ${mx}% ${my}%, rgba(253,195,0,.18), transparent 55%)`
 
   return (
-    <motion.article
+    <m.article
       ref={ref}
       className="card"
       initial={{ opacity: 0, y: 60, rotateX: -15 }}
@@ -530,19 +530,19 @@ function ServiceCard({ s, i }) {
       onPointerLeave={() => { rx.set(0); ry.set(0) }}
       whileHover={{ y: -6 }}
     >
-      <motion.div className="spot" style={{ background: spot }} />
-      <motion.div
+      <m.div className="spot" style={{ background: spot }} />
+      <m.div
         className="icon"
         whileHover={{ rotate: [0, -10, 10, 0], scale: 1.1 }}
         transition={{ duration: 0.6 }}
       >
         <svg viewBox="0 0 24 24">{icons[s.icon]}</svg>
-      </motion.div>
+      </m.div>
       <h3>{s.title}</h3>
       <p>{s.text}</p>
       <ul>
         {s.tags.map((t, j) => (
-          <motion.li
+          <m.li
             key={t}
             initial={{ opacity: 0, scale: 0.6 }}
             whileInView={{ opacity: 1, scale: 1 }}
@@ -550,11 +550,11 @@ function ServiceCard({ s, i }) {
             transition={{ type: 'spring', stiffness: 300, damping: 18, delay: 0.4 + j * 0.08 }}
           >
             {t}
-          </motion.li>
+          </m.li>
         ))}
       </ul>
       <span className="card-num">0{i + 1}</span>
-    </motion.article>
+    </m.article>
   )
 }
 
@@ -633,26 +633,26 @@ function Products() {
       <SectionHead kicker={products.kicker} title={products.title} center />
       <Reveal className="products-lead"><p>{products.text}</p></Reveal>
       <div className="video-wrap" ref={ref}>
-        <motion.div className="video-frame" style={{ scale, rotateX, borderRadius: radius }}>
+        <m.div className="video-frame" style={{ scale, rotateX, borderRadius: radius }}>
           <div className="vf-top"><i /><i /><i /><span>{products.name} · {products.tagline}</span></div>
           {PRODUCT_VIDEO ? (
             <LazyVideo label={ui.videoLabel} playLabel={ui.playVideo} />
           ) : (
             <div className="video-placeholder">
-              <motion.div
+              <m.div
                 className="play"
                 animate={{ scale: [1, 1.12, 1] }}
                 transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
               >
                 <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
-              </motion.div>
+              </m.div>
               <p>{ui.videoSoon}</p>
             </div>
           )}
-        </motion.div>
-        <motion.div className="video-glow" style={{ scale }} aria-hidden="true" />
+        </m.div>
+        <m.div className="video-glow" style={{ scale }} aria-hidden="true" />
       </div>
-      <motion.ul
+      <m.ul
         className="features"
         initial="hidden"
         whileInView="show"
@@ -660,16 +660,16 @@ function Products() {
         transition={{ staggerChildren: 0.07 }}
       >
         {products.features.map((f, i) => (
-          <motion.li
+          <m.li
             key={i}
             variants={{ hidden: { opacity: 0, y: 30, scale: 0.9 }, show: { opacity: 1, y: 0, scale: 1, transition: { type: 'spring', stiffness: 160, damping: 18 } } }}
             whileHover={{ y: -4 }}
           >
             <strong>{f.title}</strong>
             <span>{f.text}</span>
-          </motion.li>
+          </m.li>
         ))}
-      </motion.ul>
+      </m.ul>
       <Reveal className="products-cta">
         <Magnetic><a className="btn" href="#contact">{products.cta} <span className="arr">→</span></a></Magnetic>
       </Reveal>
@@ -689,10 +689,10 @@ function Process() {
     <section id="process" className="section">
       <SectionHead kicker={stepsHead.kicker} title={stepsHead.title} />
       <div className="steps" ref={ref}>
-        <div className="steps-line"><motion.span style={{ scaleX: line }} /></div>
-        <div className="steps-line v"><motion.span style={{ scaleY: line }} /></div>
+        <div className="steps-line"><m.span style={{ scaleX: line }} /></div>
+        <div className="steps-line v"><m.span style={{ scaleY: line }} /></div>
         {steps.map((s, i) => (
-          <motion.div
+          <m.div
             className="step"
             key={i}
             initial={{ opacity: 0, y: 50 }}
@@ -700,7 +700,7 @@ function Process() {
             viewport={{ once: true, margin: '-60px' }}
             transition={{ duration: 0.8, ease, delay: i * 0.12 }}
           >
-            <motion.span
+            <m.span
               className="step-dot"
               initial={{ scale: 0 }}
               whileInView={{ scale: 1 }}
@@ -708,10 +708,10 @@ function Process() {
               transition={{ type: 'spring', stiffness: 260, damping: 14, delay: 0.2 + i * 0.12 }}
             >
               {i + 1}
-            </motion.span>
+            </m.span>
             <h3>{s.title}</h3>
             <p>{s.text}</p>
-          </motion.div>
+          </m.div>
         ))}
       </div>
     </section>
@@ -731,7 +731,7 @@ function Why() {
         </div>
         <div className="why-grid">
           {why.points.map((p, i) => (
-            <motion.div
+            <m.div
               className="why-card"
               key={i}
               initial={{ opacity: 0, scale: 0.85, rotate: i % 2 ? 3 : -3 }}
@@ -743,7 +743,7 @@ function Why() {
               <span className={'why-dot d' + i} />
               <h3>{p.title}</h3>
               <p>{p.text}</p>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </div>
@@ -796,7 +796,7 @@ function Contact() {
         </div>
         <AnimatePresence mode="wait">
           {sent ? (
-            <motion.div
+            <m.div
               key="sent"
               className="sent"
               initial={{ opacity: 0, scale: 0.9 }}
@@ -804,16 +804,16 @@ function Contact() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.5, ease }}
             >
-              <motion.svg viewBox="0 0 52 52" className="tick">
-                <motion.circle cx="26" cy="26" r="24" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.6 }} />
-                <motion.path d="M15 27l7 7 15-15" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.4, delay: 0.5 }} />
-              </motion.svg>
+              <m.svg viewBox="0 0 52 52" className="tick">
+                <m.circle cx="26" cy="26" r="24" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.6 }} />
+                <m.path d="M15 27l7 7 15-15" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.4, delay: 0.5 }} />
+              </m.svg>
               <h3>{c.sentTitle}</h3>
               <p>{c.sentText} <a href={'mailto:' + EMAIL}>{EMAIL}</a>.</p>
               <button className="btn btn-ghost" onClick={() => setSent(false)}>{c.back}</button>
-            </motion.div>
+            </m.div>
           ) : (
-            <motion.form key="form" className="form" onSubmit={submit} noValidate exit={{ opacity: 0, y: -10 }}>
+            <m.form key="form" className="form" onSubmit={submit} noValidate exit={{ opacity: 0, y: -10 }}>
               <Field label={c.name} error={errors.name}>
                 <input value={form.name} onChange={set('name')} autoComplete="name" aria-invalid={!!errors.name} />
               </Field>
@@ -828,18 +828,18 @@ function Contact() {
               <Field label={c.message} error={errors.message}>
                 <textarea rows={4} value={form.message} onChange={set('message')} aria-invalid={!!errors.message} />
               </Field>
-              <motion.button
+              <m.button
                 className="btn" type="submit"
                 whileTap={{ scale: 0.96 }}
                 animate={hasErr ? { x: [0, -8, 8, -6, 6, 0] } : {}}
                 transition={{ duration: 0.4 }}
               >
                 {c.send} <span className="arr">→</span>
-              </motion.button>
+              </m.button>
               <p className={'form-note' + (hasErr ? ' error' : '')} role="status">
                 {hasErr ? c.error : c.note}
               </p>
-            </motion.form>
+            </m.form>
           )}
         </AnimatePresence>
       </Reveal>
@@ -853,13 +853,16 @@ function Footer() {
     <footer className="footer">
       <Logo />
       <p>© {new Date().getFullYear()} WebITLabs · <a href={'mailto:' + EMAIL}>{EMAIL}</a></p>
-      <motion.a href="#top" className="to-top" whileHover={{ y: -4 }} aria-label={ui.backToTop}>↑</motion.a>
+      <m.a href="#top" className="to-top" whileHover={{ y: -4 }} aria-label={ui.backToTop}>↑</m.a>
     </footer>
   )
 }
 
+const loadFeatures = () => import('./motion-features.js').then((r) => r.default)
+
 export default function App({ lang = 'en' }) {
   return (
+    <LazyMotion features={loadFeatures} strict>
     <LangProvider initial={lang}>
       <ScrollBar />
       <Background />
@@ -875,5 +878,6 @@ export default function App({ lang = 'en' }) {
       <Ticker />
       <Footer />
     </LangProvider>
+    </LazyMotion>
   )
 }
