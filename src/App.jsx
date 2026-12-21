@@ -166,7 +166,6 @@ function Background() {
           transition={{ duration: b.d, repeat: Infinity, ease: 'easeInOut' }}
         />
       ))}
-      <div className="dots" />
     </div>
   )
 }
@@ -634,7 +633,6 @@ function Products() {
       <Reveal className="products-lead"><p>{products.text}</p></Reveal>
       <div className="video-wrap" ref={ref}>
         <m.div className="video-frame" style={{ scale, rotateX, borderRadius: radius }}>
-          <div className="vf-top"><i /><i /><i /><span>{products.name} · {products.tagline}</span></div>
           {PRODUCT_VIDEO ? (
             <LazyVideo label={ui.videoLabel} playLabel={ui.playVideo} />
           ) : (
