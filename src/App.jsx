@@ -351,7 +351,6 @@ function HeroCard() {
         aria-hidden="true"
       >
         <m.div className="glare" style={{ background: glare }} />
-        <div className="hc-top"><i /><i /><i /><span>workflow.run</span></div>
         <div className="hc-body">
           <div className="flow">
             {card.flow.map((label, i) => (
