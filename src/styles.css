@@ -348,3 +348,9 @@ h1 { font-size: clamp(2.6rem, 7.4vw, 6rem); font-weight: 800; letter-spacing: -0
 @media (max-width: 680px) {
   .products-cta .btn { width: 100%; }
 }
+
+/* Privacy policy */
+.legal { max-width: 720px; margin: 0 auto; padding: 48px var(--pad) 96px; }
+.legal h1 { font-size: clamp(2.1rem, 5vw, 3.2rem); max-width: none; margin: 32px 0 8px; }
+.legal h2 { font-size: 1.3rem; margin: 32px 0 10px; }
+.legal p { color: var(--muted); }

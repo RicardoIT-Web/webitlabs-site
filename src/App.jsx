@@ -3,7 +3,7 @@ import {
   m, LazyMotion, AnimatePresence, useScroll, useSpring, useTransform,
   useMotionValue, useMotionTemplate, useInView,
 } from 'motion/react'
-import { EMAIL, PRODUCT_VIDEO, PRODUCT_VIDEO_POSTER, content, LANGS } from './content.js'
+import { EMAIL, WEB3FORMS_KEY, COMPANY, PRIVACY_PATHS, PRODUCT_VIDEO, PRODUCT_VIDEO_POSTER, content, LANGS } from './content.js'
 
 /* ---------- Language ---------- */
 
@@ -423,7 +423,7 @@ function Hero() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
   const y = useTransform(scrollYProgress, [0, 1], [0, 160])
   const opacity = useTransform(scrollYProgress, [0, 0.7], [1, 0])
-  const words = [...hero.before.split(' ').map((w) => [w, false]), ...hero.highlight.split(' ').map((w) => [w, true]), ...hero.after.split(' ').map((w) => [w, false])]
+  const words = [...hero.before.split(' ').map((w) => [w, false]), ...hero.highlight.split(' ').map((w) => [w, true]), ...hero.after.split(' ').map((w) => [w, false])].filter(([w]) => w)
 
   return (
     <section className="hero" id="top" ref={ref}>
@@ -436,7 +436,7 @@ function Hero() {
         >
           <span className="dot" /> {hero.eyebrow}
         </m.p>
-        <h1 aria-label={`${hero.before} ${hero.highlight} ${hero.after}`}>
+        <h1 aria-label={`${hero.before} ${hero.highlight} ${hero.after}`.trim()}>
           {words.map(([w, hl], i) => (
             <Fragment key={i}>
               <span className="word-mask" aria-hidden="true">
@@ -760,14 +760,19 @@ function Field({ label, error, children }) {
 }
 
 function Contact() {
-  const { contact: c } = useT()
+  const { lang, t: { contact: c, ui } } = useLang()
   const [form, setForm] = useState({ name: '', email: '', service: 0, message: '' })
   const [errors, setErrors] = useState({})
-  const [sent, setSent] = useState(false)
+  const [status, setStatus] = useState('idle') // idle | sending | sent | failed
+  const sending = status === 'sending'
+  // Without an access key the form falls back to the visitor's email app.
+  const copy = WEB3FORMS_KEY ? c.direct : c
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }))
 
-  function submit(e) {
+  async function submit(e) {
     e.preventDefault()
+    if (sending) return
+    const botcheck = e.currentTarget.elements.botcheck.checked
     const errs = {
       name: !form.name.trim(),
       email: !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim()),
@@ -776,9 +781,36 @@ function Contact() {
     setErrors(errs)
     if (Object.values(errs).some(Boolean)) return
     const subject = c.subject(c.options[form.service], form.name.trim())
+    if (WEB3FORMS_KEY) {
+      setStatus('sending')
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_KEY,
+            subject,
+            from_name: 'WebITLabs website',
+            name: form.name.trim(),
+            email: form.email.trim(),
+            service: c.options[form.service],
+            message: form.message.trim(),
+            botcheck,
+          }),
+          signal: AbortSignal.timeout(20000),
+        })
+        const data = await res.json()
+        if (!res.ok || !data.success) throw new Error('not sent')
+        setForm({ name: '', email: '', service: 0, message: '' })
+        setStatus('sent')
+      } catch {
+        setStatus('failed')
+      }
+      return
+    }
     const body = `${form.message.trim()}\n\n${form.name.trim()}\n${form.email.trim()}`
     window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
-    setSent(true)
+    setStatus('sent')
   }
 
   const hasErr = Object.values(errors).some(Boolean)
@@ -792,7 +824,7 @@ function Contact() {
           <a className="mail" href={'mailto:' + EMAIL}>{EMAIL}</a>
         </div>
         <AnimatePresence mode="wait">
-          {sent ? (
+          {status === 'sent' ? (
             <m.div
               key="sent"
               className="sent"
@@ -805,9 +837,9 @@ function Contact() {
                 <m.circle cx="26" cy="26" r="24" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.6 }} />
                 <m.path d="M15 27l7 7 15-15" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.4, delay: 0.5 }} />
               </m.svg>
-              <h3>{c.sentTitle}</h3>
-              <p>{c.sentText} <a href={'mailto:' + EMAIL}>{EMAIL}</a>.</p>
-              <button className="btn btn-ghost" onClick={() => setSent(false)}>{c.back}</button>
+              <h3>{copy.sentTitle}</h3>
+              <p>{copy.sentText} <a href={'mailto:' + EMAIL}>{EMAIL}</a>.</p>
+              <button className="btn btn-ghost" onClick={() => setStatus('idle')}>{c.back}</button>
             </m.div>
           ) : (
             <m.form key="form" className="form" onSubmit={submit} noValidate exit={{ opacity: 0, y: -10 }}>
@@ -825,16 +857,21 @@ function Contact() {
               <Field label={c.message} error={errors.message}>
                 <textarea rows={4} value={form.message} onChange={set('message')} aria-invalid={!!errors.message} />
               </Field>
+              {/* Honeypot: people never see this, bots tick it */}
+              <input type="checkbox" name="botcheck" hidden tabIndex={-1} aria-hidden="true" autoComplete="off" />
               <m.button
-                className="btn" type="submit"
+                className="btn" type="submit" aria-disabled={sending}
                 whileTap={{ scale: 0.96 }}
                 animate={hasErr ? { x: [0, -8, 8, -6, 6, 0] } : {}}
                 transition={{ duration: 0.4 }}
               >
-                {c.send} <span className="arr">→</span>
+                {sending ? c.direct.sending : <>{c.send} <span className="arr">→</span></>}
               </m.button>
-              <p className={'form-note' + (hasErr ? ' error' : '')} role="status">
-                {hasErr ? c.error : c.note}
+              <p className={'form-note' + (hasErr || status === 'failed' ? ' error' : '')} role="status">
+                {hasErr ? c.error
+                  : status === 'failed' ? <>{c.direct.failed} <a href={'mailto:' + EMAIL}>{EMAIL}</a>.</>
+                  : copy.note}
+                {COMPANY.legalName && <> <a href={PRIVACY_PATHS[lang]}>{ui.privacy}</a></>}
               </p>
             </m.form>
           )}
@@ -845,11 +882,16 @@ function Contact() {
 }
 
 function Footer() {
-  const { ui } = useT()
+  const { lang, t: { ui } } = useLang()
+  const { legalName, address, nif, phone } = COMPANY
   return (
     <footer className="footer">
       <Logo />
-      <p>© {new Date().getFullYear()} WebITLabs · <a href={'mailto:' + EMAIL}>{EMAIL}</a></p>
+      <p>© {new Date().getFullYear()} WebITLabs · <a href={'mailto:' + EMAIL}>{EMAIL}</a>
+        {phone && <> · <a href={'tel:' + phone.replace(/[^+\d]/g, '')}>{phone}</a></>}
+        {legalName && <> · <a href={PRIVACY_PATHS[lang]}>{ui.privacy}</a></>}
+        {(legalName || address || nif) && <><br />{[legalName, address, nif && `NIF ${nif}`].filter(Boolean).join(' · ')}</>}
+      </p>
       <m.a href="#top" className="to-top" whileHover={{ y: -4 }} aria-label={ui.backToTop}>↑</m.a>
     </footer>
   )

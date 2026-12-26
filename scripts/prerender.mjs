@@ -2,12 +2,15 @@
 // Runs after `vite build` and the SSR build (see package.json "build").
 import fs from 'node:fs'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const dist = path.join(root, 'dist')
-const { render } = await import(path.join(root, 'dist-ssr', 'entry-server.js'))
-const { content, EMAIL } = await import(path.join(root, 'src', 'content.js'))
+// Windows needs file:// URLs for dynamic imports.
+const load = (...p) => import(pathToFileURL(path.join(root, ...p)).href)
+const { render } = await load('dist-ssr', 'entry-server.js')
+const { content, EMAIL, COMPANY, PRIVACY_PATHS } = await load('src', 'content.js')
+const { privacy } = await load('src', 'privacy.js')
 
 const SITE = 'https://webitlabs.eu'
 const PAGES = { en: '/', pt: '/pt/' }
@@ -30,6 +33,11 @@ function jsonLd(lang) {
         url: SITE + '/',
         logo: SITE + '/logo-512.png',
         email: EMAIL,
+        ...(COMPANY.legalName && { legalName: COMPANY.legalName }),
+        ...(COMPANY.address && { address: COMPANY.address }),
+        ...(COMPANY.nif && { vatID: `PT${COMPANY.nif}` }),
+        ...(COMPANY.phone && { telephone: COMPANY.phone }),
+        areaServed: ['Portugal', 'Europe'],
         description: t.meta.description,
         contactPoint: { '@type': 'ContactPoint', email: EMAIL, contactType: 'sales', availableLanguage: ['English', 'Portuguese'] },
         hasOfferCatalog: {
@@ -94,7 +102,7 @@ function head(lang) {
     `<meta property="og:image" content="${SITE}/og-image.jpg">`,
     `<meta property="og:image:width" content="1200">`,
     `<meta property="og:image:height" content="630">`,
-    `<meta property="og:image:alt" content="${esc(t.hero.before + ' ' + t.hero.highlight + ' ' + t.hero.after)}">`,
+    `<meta property="og:image:alt" content="${esc(t.hero.eyebrow)}">`,
     `<meta name="twitter:card" content="summary_large_image">`,
     `<meta name="twitter:title" content="${esc(t.meta.title)}">`,
     `<meta name="twitter:description" content="${esc(t.meta.description)}">`,
@@ -120,13 +128,49 @@ for (const lang of Object.keys(PAGES)) {
   console.log('prerendered', PAGES[lang])
 }
 
-const urls = Object.values(PAGES).map((p) => `  <url>
+// Privacy policy: plain static pages in the site's own styles.
+function privacyPage(lang) {
+  const p = privacy[lang]
+  const alternates = [['en', PRIVACY_PATHS.en], ['pt-PT', PRIVACY_PATHS.pt], ['x-default', PRIVACY_PATHS.en]]
+  const seo = [
+    `<title>${esc(p.title)}</title>`,
+    `<meta name="description" content="${esc(p.description)}">`,
+    `<link rel="canonical" href="${SITE}${PRIVACY_PATHS[lang]}">`,
+    ...alternates.map(([code, href]) => `<link rel="alternate" hreflang="${code}" href="${SITE}${href}">`),
+  ].join('\n  ')
+  const body = `<main class="legal">
+    <a href="${PAGES[lang]}">← ${esc(p.back)}</a>
+    <h1>${esc(p.heading)}</h1>
+    ${p.sections.map(([h, text]) => `<h2>${esc(h)}</h2>\n    <p>${esc(text)}</p>`).join('\n    ')}
+  </main>`
+  return template
+    .replace(/<html lang="[^"]*">/, `<html lang="${HREFLANG[lang]}">`)
+    .replace(/<!--seo-->[\s\S]*?<!--\/seo-->/, () => seo)
+    .replace(/<script type="module"[^>]*><\/script>/g, '')
+    .replace(/<link rel="modulepreload"[^>]*>/g, '')
+    .replace('<div id="root"></div>', () => body)
+}
+
+const groups = [PAGES]
+if (COMPANY.legalName) {
+  groups.push(PRIVACY_PATHS)
+  for (const lang of Object.keys(PRIVACY_PATHS)) {
+    const out = path.join(dist, PRIVACY_PATHS[lang], 'index.html')
+    fs.mkdirSync(path.dirname(out), { recursive: true })
+    fs.writeFileSync(out, privacyPage(lang))
+    console.log('prerendered', PRIVACY_PATHS[lang])
+  }
+} else {
+  console.warn('privacy pages skipped: set COMPANY.legalName in src/content.js')
+}
+
+const urls = groups.flatMap((g) => Object.values(g).map((p) => `  <url>
     <loc>${SITE}${p}</loc>
     <lastmod>${today}</lastmod>
-    <xhtml:link rel="alternate" hreflang="en" href="${SITE}/"/>
-    <xhtml:link rel="alternate" hreflang="pt-PT" href="${SITE}/pt/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}/"/>
-  </url>`).join('\n')
+    <xhtml:link rel="alternate" hreflang="en" href="${SITE}${g.en}"/>
+    <xhtml:link rel="alternate" hreflang="pt-PT" href="${SITE}${g.pt}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE}${g.en}"/>
+  </url>`)).join('\n')
 fs.writeFileSync(path.join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urls}

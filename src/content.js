@@ -1,13 +1,19 @@
 // All site copy lives here, in English (en) and European Portuguese (pt).
 
 export const EMAIL = 'hello@webitlabs.eu'
+// Public Web3Forms access key (safe in browser code). While empty, the form opens the visitor's email app instead.
+export const WEB3FORMS_KEY = 'cbf05da8-6cb3-4a28-859d-473955e107eb'
+// Published in the footer, structured data and privacy policy. Empty fields are left out;
+// the privacy pages and their links only appear once legalName is set.
+export const COMPANY = { legalName: 'Ricardo Piedade', address: 'Santiago do Cacém, Portugal', nif: '', phone: '' }
+export const PRIVACY_PATHS = { en: '/privacy/', pt: '/pt/privacidade/' }
 export const PRODUCT_VIDEO = '/media/quadra-tour.mp4'
 export const PRODUCT_VIDEO_POSTER = '/media/quadra-tour-poster.jpg'
 
 const en = {
   meta: {
-    title: 'WebITLabs | Websites, apps, ERP and business automation',
-    description: 'WebITLabs builds and deploys modern websites, apps, tailored ERP applications and automated workflows that help businesses run faster.',
+    title: 'Custom Software, ERP & Web Development Portugal | WebITLabs',
+    description: 'WebITLabs builds custom websites, web and mobile apps, ERP software and AI automation for businesses in Portugal and across Europe.',
   },
   nav: [
     { id: 'services', label: 'Services' },
@@ -24,6 +30,7 @@ const en = {
     exploreServices: 'Explore services',
     backToTop: 'Back to top',
     language: 'Language',
+    privacy: 'Privacy policy',
     mainNav: 'Main',
     mobileNav: 'Mobile',
     videoLabel: 'Quadra product tour video',
@@ -31,10 +38,10 @@ const en = {
     videoSoon: 'Product video coming soon',
   },
   hero: {
-    eyebrow: 'Digital services studio',
-    before: 'We build the',
-    highlight: 'digital engine',
-    after: 'behind your business.',
+    eyebrow: 'We build the digital engine behind your business.',
+    before: 'Custom software, websites and',
+    highlight: 'business automation',
+    after: '',
     lead: 'Websites, apps, tailored ERP systems and automated workflows. Designed, built and deployed end to end, so you can spend less time on busywork and more time growing.',
   },
   card: {
@@ -122,6 +129,13 @@ const en = {
     sentTitle: 'Your email app should open now',
     sentText: "If it doesn't, write to us at",
     back: 'Back to the form',
+    direct: {
+      note: 'We only use your details to answer your enquiry.',
+      sending: 'Sending…',
+      failed: "Sorry, your message wasn't sent. Please try again or write to us at",
+      sentTitle: 'Thank you, your message was sent',
+      sentText: 'We will reply within one business day. You can also write to us at',
+    },
     subject: (service, name) => `Project enquiry: ${service} (${name})`,
     options: ['Website development', 'App development', 'Tailored ERP application', 'Automated workflows', 'Quadra demo', 'Something else'],
   },
@@ -129,8 +143,8 @@ const en = {
 
 const pt = {
   meta: {
-    title: 'WebITLabs | Websites, apps, ERP e automação de negócio',
-    description: 'A WebITLabs cria e publica websites modernos, aplicações, ERP à medida e fluxos de trabalho automatizados que ajudam as empresas a trabalhar mais depressa.',
+    title: 'Software à Medida, ERP e Websites em Portugal | WebITLabs',
+    description: 'A WebITLabs desenvolve websites, aplicações, software ERP à medida e automação com IA para empresas em Portugal e em toda a Europa.',
   },
   nav: [
     { id: 'services', label: 'Serviços' },
@@ -147,6 +161,7 @@ const pt = {
     exploreServices: 'Ver serviços',
     backToTop: 'Voltar ao topo',
     language: 'Idioma',
+    privacy: 'Política de privacidade',
     mainNav: 'Principal',
     mobileNav: 'Móvel',
     videoLabel: 'Vídeo de apresentação do Quadra',
@@ -154,10 +169,10 @@ const pt = {
     videoSoon: 'Vídeo do produto em breve',
   },
   hero: {
-    eyebrow: 'Estúdio de serviços digitais',
-    before: 'Construímos o',
-    highlight: 'motor digital',
-    after: 'do seu negócio.',
+    eyebrow: 'Construímos o motor digital do seu negócio.',
+    before: 'Software à medida, websites e',
+    highlight: 'automação de processos',
+    after: '',
     lead: 'Websites, aplicações, sistemas ERP à medida e fluxos de trabalho automatizados. Desenhados, desenvolvidos e publicados de ponta a ponta, para que passe menos tempo em tarefas repetitivas e mais tempo a crescer.',
   },
   card: {
@@ -245,6 +260,13 @@ const pt = {
     sentTitle: 'A sua app de email deve abrir agora',
     sentText: 'Se não abrir, escreva-nos para',
     back: 'Voltar ao formulário',
+    direct: {
+      note: 'Usamos os seus dados apenas para responder ao seu pedido.',
+      sending: 'A enviar…',
+      failed: 'Lamentamos, a sua mensagem não foi enviada. Tente novamente ou escreva-nos para',
+      sentTitle: 'Obrigado, a sua mensagem foi enviada',
+      sentText: 'Respondemos no prazo de um dia útil. Também nos pode escrever para',
+    },
     subject: (service, name) => `Pedido de projeto: ${service} (${name})`,
     options: ['Desenvolvimento de website', 'Desenvolvimento de aplicação', 'Aplicação ERP à medida', 'Fluxos automatizados', 'Demonstração do Quadra', 'Outro assunto'],
   },
