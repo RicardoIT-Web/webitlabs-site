@@ -8,7 +8,6 @@ export const privacy = {
     title: 'Privacy policy | WebITLabs',
     description: 'How WebITLabs handles the personal data you send through our website.',
     heading: 'Privacy policy',
-    back: 'Back to the website',
     sections: [
       ['Who we are', `This website is run by ${contactLine('trading as')}. We are responsible for the personal data described here.`],
       ['What we collect', 'When you use the contact form, we receive your name, email address, the service you are interested in and your message. You choose what to send us. Our form provider may also record your IP address, browser type, the time of sending and the page you sent it from.'],
@@ -22,7 +21,6 @@ export const privacy = {
     title: 'Política de privacidade | WebITLabs',
     description: 'Como a WebITLabs trata os dados pessoais que nos envia através do website.',
     heading: 'Política de privacidade',
-    back: 'Voltar ao website',
     sections: [
       ['Quem somos', `Este website é gerido por ${contactLine('que opera como')}. Somos responsáveis pelo tratamento dos dados pessoais aqui descritos.`],
       ['Que dados recolhemos', 'Quando utiliza o formulário de contacto, recebemos o seu nome, email, o serviço em que tem interesse e a sua mensagem. É o utilizador que decide o que nos envia. O nosso fornecedor do formulário pode também registar o seu endereço IP, o tipo de navegador, a hora de envio e a página de onde enviou a mensagem.'],
