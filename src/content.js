@@ -7,7 +7,7 @@ export const WEB3FORMS_KEY = 'cbf05da8-6cb3-4a28-859d-473955e107eb'
 // the privacy pages and their links only appear once legalName is set.
 export const COMPANY = { legalName: 'Ricardo Piedade', address: 'Santiago do Cacém, Portugal', nif: '', phone: '' }
 export const PRODUCT_VIDEO = '/media/quadra-tour.mp4'
-export const PRODUCT_VIDEO_POSTER = '/media/quadra-tour-poster.jpg'
+export const PRODUCT_VIDEO_POSTER = '/media/quadralabs-tour-poster.jpg'
 
 const en = {
   // Title and description of each page, for search engines and link previews.

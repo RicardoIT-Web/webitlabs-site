@@ -103,16 +103,19 @@ const flow = (
 const art = { web, app, erp, flow }
 export const Art = ({ name }) => <svg className="art" viewBox="0 0 520 380" aria-hidden="true">{art[name]}</svg>
 
-/* Quadra: a small, simplified picture of the product for the home page */
+/* QuadraLabs: a small, simplified picture of the product for the home page */
 export function QuadraPreview({ features }) {
   const label = (shot) => features.find((f) => f.shot === shot).title
   return (
     <div className="q-ui" aria-hidden="true">
       <div className="q-main">
         <p>
-          <svg viewBox="58 36 202 196">
-            <path d="M103 38h105l43 43v103l-55-62v-14l-15-15h-47l-19 19v43l19 19h46l37 45-10 10H103l-43-42V81z" fill="#14285a" />
-            <path d="M146 125h34l77 89-4 4h-31z" fill="#2f7af5" />
+          <svg viewBox="4 4 112 112">
+            <defs><linearGradient id="qlt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#1688ad" /><stop offset="1" stopColor="#0a5269" /></linearGradient></defs>
+            <rect x="4" y="4" width="112" height="112" rx="28" fill="url(#qlt)" />
+            <circle cx="59" cy="58" r="27" fill="none" stroke="#fff" strokeWidth="13" />
+            <path d="M67 67l23 23" stroke="#0a5269" strokeWidth="22" strokeLinecap="round" />
+            <path d="M68 68l21 21" stroke="#fff" strokeWidth="13" strokeLinecap="round" />
           </svg>
           {label('cost')}
         </p>
