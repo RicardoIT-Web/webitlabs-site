@@ -177,9 +177,9 @@ a:hover > .arr, .btn:hover .arr, .next:hover .arr { transform: translateX(5px); 
 .video-play:hover .vp-icon { transform: scale(1.08); }
 .video-play:focus-visible { outline-offset: -6px; border-radius: 24px; }
 .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 4vw, 56px) clamp(16px, 2.4vw, 32px); padding-top: clamp(56px, 8vw, 104px); }
-.shots figure { margin: 0; }
-.shots img { width: 100%; border-radius: 20px; border: 1px solid var(--line); }
-.shots figcaption { padding-top: 18px; }
+.shots figure { margin: 0; display: flex; flex-direction: column; }
+.shots img { width: 100%; margin-top: auto; border-radius: 20px; border: 1px solid var(--line); }
+.shots figcaption { padding-bottom: 18px; }
 .shots h2, .extras h2 { font-size: clamp(1.25rem, 2vw, 1.6rem); }
 .shots p, .extras p { margin-top: 6px; color: var(--muted); }
 .extras { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 32px); padding-top: clamp(40px, 5vw, 72px); }

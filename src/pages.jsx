@@ -141,8 +141,8 @@ function Products({ lang, t }) {
       <div className="wrap shots">
         {products.features.filter((f) => f.shot).map((f) => (
           <figure key={f.shot}>
-            <img src={`/media/quadra-${f.shot}.webp`} alt="" width="1120" height="640" loading="lazy" />
             <figcaption><h2>{f.title}</h2><p>{f.text}</p></figcaption>
+            <img src={`/media/quadra-${f.shot}.webp`} alt="" width="1120" height="640" loading="lazy" />
           </figure>
         ))}
       </div>
