@@ -70,6 +70,7 @@ const en = {
     lead: 'Websites, apps, tailored ERP systems and automated workflows. Designed, built and deployed end to end, so you can spend less time on busywork and more time growing.',
   },
   card: {
+    title: 'Automation',
     flow: ['New order', 'ERP sync', 'Invoice sent'],
     order: (id) => `Order #${id} processed`,
     tags: ['Stock', 'Invoice', 'Email'],
@@ -236,6 +237,7 @@ const pt = {
     lead: 'Websites, aplicações, sistemas ERP à medida e fluxos de trabalho automatizados. Desenhados, desenvolvidos e publicados de ponta a ponta, para que passe menos tempo em tarefas repetitivas e mais tempo a crescer.',
   },
   card: {
+    title: 'Automação',
     flow: ['Nova encomenda', 'ERP atualizado', 'Fatura enviada'],
     order: (id) => `Encomenda #${id} processada`,
     tags: ['Stock', 'Fatura', 'Email'],

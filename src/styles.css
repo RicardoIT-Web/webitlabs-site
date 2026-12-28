@@ -89,6 +89,8 @@ a:hover > .arr, .btn:hover .arr, .next:hover .arr { transform: translateX(5px); 
 .grad { background: linear-gradient(120deg, #e07800 0%, #b86a00 100%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-box-decoration-break: clone; box-decoration-break: clone; padding-bottom: .12em; }
 .hero .lead { margin-top: 26px; max-width: 34em; }
 .hero-card { padding: clamp(18px, 2.4vw, 32px); border-radius: var(--r); background: var(--white); box-shadow: 0 30px 60px -24px rgba(96, 58, 0, .5); }
+.hc-title { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; font: 700 clamp(1.25rem, 1.8vw, 1.5rem)/1.2 var(--display); letter-spacing: -.03em; }
+.hc-title .ico { width: 40px; height: 40px; padding: 8px; border-radius: 12px; background: var(--gold); }
 .flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .flow li { display: grid; gap: 10px; align-content: start; padding: 14px; border-radius: 16px; background: var(--paper); font-weight: 600; font-size: .9rem; line-height: 1.25; color: var(--muted); transition: background .5s, color .5s; }
 .flow li.active { background: var(--gold-soft); color: var(--ink); }

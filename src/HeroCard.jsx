@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Icon } from './art.jsx'
 
 const LOG = [1042, 1041, 1040]
 const STEPS = 3
@@ -17,6 +18,7 @@ export default function HeroCard({ card }) {
 
   return (
     <div className="hero-card" aria-hidden="true">
+      <p className="hc-title"><Icon name="flow" />{card.title}</p>
       <ol className="flow">
         {card.flow.map((label, i) => (
           <li key={i} className={step > i ? 'done' : step === i ? 'active' : ''}>
