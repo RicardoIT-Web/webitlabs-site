@@ -65,7 +65,8 @@ const en = {
   },
   hero: {
     eyebrow: 'We build the digital engine behind your business.',
-    title: 'Custom software, websites, apps and business automation',
+    before: 'Custom software, websites and',
+    highlight: 'business automation',
     lead: 'Websites, apps, tailored ERP systems and automated workflows. Designed, built and deployed end to end, so you can spend less time on busywork and more time growing.',
   },
   card: {
@@ -230,7 +231,8 @@ const pt = {
   },
   hero: {
     eyebrow: 'Construímos o motor digital do seu negócio.',
-    title: 'Software à medida, websites, aplicações e automação de processos',
+    before: 'Software à medida, websites e',
+    highlight: 'automação de processos',
     lead: 'Websites, aplicações, sistemas ERP à medida e fluxos de trabalho automatizados. Desenhados, desenvolvidos e publicados de ponta a ponta, para que passe menos tempo em tarefas repetitivas e mais tempo a crescer.',
   },
   card: {
