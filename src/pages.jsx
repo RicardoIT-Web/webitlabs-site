@@ -30,7 +30,7 @@ function Home({ lang, t }) {
       <section className="hero">
         <div className="wrap">
           <div className="hero-copy">
-            <h1>{hero.before} <mark>{hero.highlight}</mark>{hero.after && ' ' + hero.after}</h1>
+            <h1>{hero.title}</h1>
             <p className="lead">{hero.lead}</p>
             <div className="cta-row">
               <a className="btn btn-ink" href={to('contact')}>{ui.startProject} <Arrow /></a>
