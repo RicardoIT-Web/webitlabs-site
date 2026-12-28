@@ -299,6 +299,7 @@ mark { color: inherit; background: linear-gradient(var(--gold), var(--gold)) 0 8
   .door-services a, .jump a { gap: 7px; padding: 10px 8px; font-size: .86rem; }
   .door-services { margin-inline: -8px; gap: 8px; }
   .flow li { padding: 9px 7px; font-size: .76rem; }
+  .mini-stairs { gap: 3px; margin-inline: -20px; }
   .mini-stairs li { font-size: .66rem; padding-inline: 4px; }
   .door-points { column-gap: 16px; }
   .door-points li { font-size: .95rem; }
