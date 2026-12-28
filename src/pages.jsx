@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import { EMAIL, PRODUCT_VIDEO, PRODUCT_VIDEO_POSTER } from './content.js'
 import { privacy } from './privacy.js'
 import { hrefFor } from './routes.js'
-import { Art, Icon } from './art.jsx'
+import { Art, Icon, QuadraPreview } from './art.jsx'
 import HeroCard from './HeroCard.jsx'
 import ContactForm from './ContactForm.jsx'
 
@@ -50,10 +50,10 @@ function Home({ lang, t }) {
           </ul>
         </section>
 
-        <section className="door night">
+        <section className="door quadra">
           <h2><a className="cover" href={to('products')}>{products.title} <Arrow /></a></h2>
           <p>{products.short}</p>
-          <img src="/media/quadra-map.webp" alt="" width="1120" height="640" loading="lazy" />
+          <QuadraPreview features={products.features} />
         </section>
 
         <section className="door sand">
