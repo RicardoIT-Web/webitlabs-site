@@ -70,7 +70,7 @@ function jsonLd(page, lang) {
     graph.push(...t.services.map((s) => ({ '@type': 'Service', name: s.title, description: s.text, url: `${href}#${s.icon}`, provider: org, areaServed: ['Portugal', 'Europe'] })))
   }
   if (page === 'products') {
-    graph.push({ '@type': 'SoftwareApplication', name: 'Quadra', applicationCategory: 'BusinessApplication', operatingSystem: 'Web', description: t.products.text, publisher: org })
+    graph.push({ '@type': 'SoftwareApplication', name: 'QuadraLabs', applicationCategory: 'BusinessApplication', operatingSystem: 'Web', description: t.products.text, publisher: org })
   }
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')
 }

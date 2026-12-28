@@ -21,8 +21,8 @@ const en = {
       description: 'Website development, web and mobile apps, tailored ERP applications and automated business workflows, designed, built and deployed by one team.',
     },
     products: {
-      title: 'Quadra: Project & Procurement Management | WebITLabs',
-      description: 'Quadra is our ready to use platform for managing people, projects, procurement and delivery in one place. Watch the tour and ask for a demo.',
+      title: 'QuadraLabs: Project & Procurement Management | WebITLabs',
+      description: 'QuadraLabs is our ready to use platform for managing people, projects, procurement and delivery in one place. Watch the tour and ask for a demo.',
     },
     process: {
       title: 'How We Work: Four Clear Steps | WebITLabs',
@@ -60,7 +60,7 @@ const en = {
     privacy: 'Privacy policy',
     mainNav: 'Main',
     mobileNav: 'Mobile',
-    videoLabel: 'Quadra product tour video',
+    videoLabel: 'QuadraLabs product tour video',
     playVideo: 'Play the tour',
   },
   hero: {
@@ -115,7 +115,7 @@ const en = {
   ],
   products: {
     kicker: 'Products',
-    title: 'Meet Quadra.',
+    title: 'Meet QuadraLabs.',
     text: 'Our ready to use platform for managing people, projects, procurement and delivery in one place. Watch the tour, then get in touch for a demo.',
     short: 'People, projects, procurement and delivery in one platform.',
     features: [
@@ -127,7 +127,7 @@ const en = {
       { shot: 'people', title: 'Workforce', text: 'Headcount by role and who is available.' },
       { shot: 'rfq', title: 'Procurement', text: 'Requests for quote tracked end to end.' },
     ],
-    cta: 'Ask for a Quadra demo',
+    cta: 'Ask for a QuadraLabs demo',
   },
   stepsHead: {
     kicker: 'How we work',
@@ -173,7 +173,7 @@ const en = {
       sentText: 'We will reply within one business day. You can also write to us at',
     },
     subject: (service, name) => `Project enquiry: ${service} (${name})`,
-    options: ['Website development', 'App development', 'Tailored ERP application', 'Automated workflows', 'Quadra demo', 'Something else'],
+    options: ['Website development', 'App development', 'Tailored ERP application', 'Automated workflows', 'QuadraLabs demo', 'Something else'],
   },
 }
 
@@ -188,8 +188,8 @@ const pt = {
       description: 'Desenvolvimento de websites, aplicações web e móveis, ERP à medida e fluxos de trabalho automatizados, do design à publicação, com uma só equipa.',
     },
     products: {
-      title: 'Quadra: Gestão de Projetos e Compras | WebITLabs',
-      description: 'O Quadra é a nossa plataforma pronta a usar para gerir pessoas, projetos, compras e entregas num só lugar. Veja o vídeo e peça uma demonstração.',
+      title: 'QuadraLabs: Gestão de Projetos e Compras | WebITLabs',
+      description: 'O QuadraLabs é a nossa plataforma pronta a usar para gerir pessoas, projetos, compras e entregas num só lugar. Veja o vídeo e peça uma demonstração.',
     },
     process: {
       title: 'Como Trabalhamos: Quatro Passos Claros | WebITLabs',
@@ -227,7 +227,7 @@ const pt = {
     privacy: 'Política de privacidade',
     mainNav: 'Principal',
     mobileNav: 'Móvel',
-    videoLabel: 'Vídeo de apresentação do Quadra',
+    videoLabel: 'Vídeo de apresentação do QuadraLabs',
     playVideo: 'Ver o vídeo',
   },
   hero: {
@@ -282,7 +282,7 @@ const pt = {
   ],
   products: {
     kicker: 'Produtos',
-    title: 'Conheça o Quadra.',
+    title: 'Conheça o QuadraLabs.',
     text: 'A nossa plataforma pronta a usar para gerir pessoas, projetos, compras e entregas num só lugar. Veja a apresentação e contacte-nos para uma demonstração.',
     short: 'Pessoas, projetos, compras e entregas numa só plataforma.',
     features: [
@@ -294,7 +294,7 @@ const pt = {
       { shot: 'people', title: 'Equipas', text: 'Efetivos por função e quem está disponível.' },
       { shot: 'rfq', title: 'Compras', text: 'Pedidos de cotação acompanhados do início ao fim.' },
     ],
-    cta: 'Pedir uma demonstração do Quadra',
+    cta: 'Pedir uma demonstração do QuadraLabs',
   },
   stepsHead: {
     kicker: 'Como trabalhamos',
@@ -340,7 +340,7 @@ const pt = {
       sentText: 'Respondemos no prazo de um dia útil. Também nos pode escrever para',
     },
     subject: (service, name) => `Pedido de projeto: ${service} (${name})`,
-    options: ['Desenvolvimento de website', 'Desenvolvimento de aplicação', 'Aplicação ERP à medida', 'Fluxos automatizados', 'Demonstração do Quadra', 'Outro assunto'],
+    options: ['Desenvolvimento de website', 'Desenvolvimento de aplicação', 'Aplicação ERP à medida', 'Fluxos automatizados', 'Demo do QuadraLabs', 'Outro assunto'],
   },
 }
 
